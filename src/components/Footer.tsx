@@ -27,13 +27,13 @@ export default function Footer() {
               href={waLink("Bonjour Cabinet M Conseils, je souhaite obtenir des renseignements.")}
               target="_blank"
               rel="noopener noreferrer"
-              data-magnetic
+             
               className="btn-whatsapp"
             >
               <WhatsAppIcon className="h-4 w-4" />
               WhatsApp
             </a>
-            <Link href="/contact" data-magnetic className="btn-light">
+            <Link href="/contact" className="btn-light">
               Nous écrire
             </Link>
           </div>

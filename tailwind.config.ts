@@ -1,10 +1,9 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Charte « Lyko System » appliquée au site du Cabinet M Conseils :
- * bleu marine (#1E3A8A), cobalt (#2563EB), bleu ciel (#38BDF8) sur fond
- * bleu-gris très doux (#F3F6FB). Toutes les couleurs passent par des
- * variables CSS (voir globals.css) pour garder les modificateurs d'opacité.
+ * Palette d'origine du Cabinet M Conseils : cuivre (#8D4B00) sur fond crème.
+ * Toutes les couleurs passent par des variables CSS (voir globals.css)
+ * pour garder les modificateurs d'opacité.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -49,26 +48,27 @@ const config: Config = {
         container: "1220px",
       },
       boxShadow: {
-        card: "0 1px 2px rgb(15 23 42 / 0.04), 0 10px 30px -12px rgb(30 58 138 / 0.16)",
-        raise: "0 30px 60px -20px rgb(30 58 138 / 0.35)",
-        glow: "0 0 0 1px rgb(56 189 248 / 0.25), 0 18px 50px -10px rgb(37 99 235 / 0.45)",
+        card: "0 10px 30px -12px rgba(141,75,0,0.10)",
+        raise: "0 22px 48px -18px rgba(141,75,0,0.22)",
+        glow: "0 10px 30px -12px rgba(141,75,0,0.25)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #38BDF8 100%)",
+        // Aplat (les anciens dégradés sont remplacés par la couleur de marque)
+        "brand-gradient": "linear-gradient(#8D4B00, #8D4B00)",
       },
       keyframes: {
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(18px)" },
+          from: { opacity: "0", transform: "translateY(10px)" },
           to: { opacity: "1", transform: "none" },
         },
         "page-in": {
-          from: { opacity: "0", transform: "translateY(12px)", filter: "blur(6px)" },
-          to: { opacity: "1", transform: "none", filter: "none" },
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
       },
       animation: {
-        "fade-up": "fade-up .8s cubic-bezier(.16,1,.3,1) both",
-        "page-in": "page-in .6s cubic-bezier(.16,1,.3,1) both",
+        "fade-up": "fade-up .6s cubic-bezier(.22,1,.36,1) both",
+        "page-in": "page-in .35s ease both",
       },
     },
   },

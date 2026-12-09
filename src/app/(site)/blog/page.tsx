@@ -49,7 +49,7 @@ export default async function BlogPage() {
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition duration-[1200ms] group-hover:scale-110"
+                        className="object-cover transition duration-700 group-hover:scale-[1.03]"
                       />
                     ) : (
                       <span className="absolute inset-0 grid place-items-center font-display text-6xl font-extrabold text-white/25">§</span>

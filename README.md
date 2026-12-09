@@ -5,9 +5,10 @@ Site vitrine, catalogue immobilier et **Maisons à louer** du Cabinet M Conseils
 
 - **Next.js 14** (App Router, React Server Components), rendu serveur pour le SEO
 - **MySQL 8 / MariaDB** via `mysql2`, avec des requêtes préparées uniquement
-- **Tailwind CSS** avec la charte **Lyko System** : bleu marine `#1E3A8A`, cobalt `#2563EB`,
-  bleu ciel `#38BDF8`, fond `#F3F6FB`. Polices Sora (titres) et Inter (texte).
-- Animations maison sans dépendance (`src/components/Motion.tsx` + `globals.css`).
+- **Tailwind CSS** avec la palette d'origine du cabinet : cuivre `#8D4B00` sur fond crème
+  `#FBF8FC`, anthracite pour les sections sombres. Polices Sora (titres) et Inter (texte).
+- Design sobre : aplats de couleur, sans effets décoratifs. Animations discrètes uniquement
+  (apparition douce au défilement, compteurs), sans dépendance (`src/components/Motion.tsx`).
   Elles sont coupées automatiquement si l'appareil demande moins d'animations.
 - **Espace admin** protégé (JWT httpOnly + bcrypt, sessions révocables)
 
@@ -15,7 +16,7 @@ Site vitrine, catalogue immobilier et **Maisons à louer** du Cabinet M Conseils
 
 | URL | Contenu |
 | --- | --- |
-| `/` | Accueil : hero animé, expertises, logements à louer, biens à la une, méthode |
+| `/` | Accueil : présentation, expertises, logements à louer, biens à la une, méthode |
 | `/maisons-a-louer` | Logements à louer avec filtres (type, ville, quartier, chambres, budget, meublé, disponibilité, tri) |
 | `/services` | Les 5 services, onglets reliés aux ancres `#redaction`, `#immobilier`… |
 | `/biens-immobiliers` | Tous les biens (vente et location), filtrables |
@@ -87,6 +88,6 @@ scripts/               init-db.mjs, migrate.mjs, create-admin.mjs
 src/app/(site)/        pages publiques (dont maisons-a-louer)
 src/app/gestion-9f2a7c espace d'administration
 src/app/api/           routes API (admin, contact, compteur de vues)
-src/components/        composants UI (Motion, Skyline, RentalCard, Gallery…)
+src/components/        composants UI (Motion, RentalCard, Gallery…)
 src/lib/               db, auth, session, schema (migrations), requêtes, validation
 ```

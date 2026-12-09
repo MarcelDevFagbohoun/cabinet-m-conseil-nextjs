@@ -27,12 +27,12 @@ export default function PageHero({
           <SplitWords text={title} />
         </h1>
         {intro && (
-          <p className="mt-5 max-w-2xl animate-fade-up text-[17px] leading-relaxed text-ink-dim" style={{ animationDelay: "500ms" }}>
+          <p className="mt-5 max-w-2xl animate-fade-up text-[17px] leading-relaxed text-ink-dim" style={{ animationDelay: "120ms" }}>
             {intro}
           </p>
         )}
         {children && (
-          <div className="animate-fade-up" style={{ animationDelay: "650ms" }}>
+          <div className="animate-fade-up" style={{ animationDelay: "200ms" }}>
             {children}
           </div>
         )}

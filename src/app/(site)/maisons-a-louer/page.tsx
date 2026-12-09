@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RentalCard from "@/components/RentalCard";
-import Skyline from "@/components/Skyline";
 import SplitWords from "@/components/SplitWords";
 import {
   ArrowIcon,
@@ -123,15 +122,14 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ============================== HERO ============================== */}
-      <section className="relative -mt-[84px] overflow-hidden bg-dark pb-56 pt-[140px] text-on-dark sm:pb-64 sm:pt-[160px]">
+      <section className="relative -mt-[84px] overflow-hidden bg-dark pb-32 pt-[140px] text-on-dark sm:pb-36 sm:pt-[160px]">
         <div className="aurora aurora-dark" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
         <div className="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-[170px] w-full opacity-80 sm:h-[210px]" />
-
+        
         <div className="container-x relative">
           <p className="eyebrow eyebrow-dark animate-fade-up">Maisons à louer</p>
           <h1 className="max-w-4xl text-[36px] leading-[1.04] text-white sm:text-6xl lg:text-[68px]">
@@ -140,7 +138,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
               highlightClass="text-gradient-light"
             />
           </h1>
-          <p className="mt-6 max-w-2xl animate-fade-up text-[17px] leading-relaxed text-on-dark-dim" style={{ animationDelay: "600ms" }}>
+          <p className="mt-6 max-w-2xl animate-fade-up text-[17px] leading-relaxed text-on-dark-dim" style={{ animationDelay: "120ms" }}>
             Des maisons, villas et appartements sélectionnés à Cotonou et environs. Loyer, caution,
             avance et disponibilité affichés clairement. Une visite ? Un simple message suffit.
           </p>
@@ -149,7 +147,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
           <form
             action="/maisons-a-louer"
             className="mt-9 grid max-w-3xl animate-fade-up gap-2 rounded-2xl bg-white p-2 shadow-raise sm:grid-cols-[1.4fr_1fr_auto]"
-            style={{ animationDelay: "750ms" }}
+            style={{ animationDelay: "200ms" }}
           >
             <label className="flex items-center gap-2 rounded-xl px-3 sm:border-r sm:border-line">
               <SearchIcon className="h-5 w-5 shrink-0 text-brand-light" />
@@ -291,11 +289,11 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:col-span-3">
                 <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink">
-                  <input type="checkbox" name="meuble" value="1" defaultChecked={searchParams.meuble === "1"} className="h-4 w-4 accent-[#1E3A8A]" />
+                  <input type="checkbox" name="meuble" value="1" defaultChecked={searchParams.meuble === "1"} className="h-4 w-4 accent-[#8D4B00]" />
                   Meublé uniquement
                 </label>
                 <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink">
-                  <input type="checkbox" name="dispo" value="1" defaultChecked={searchParams.dispo === "1"} className="h-4 w-4 accent-[#1E3A8A]" />
+                  <input type="checkbox" name="dispo" value="1" defaultChecked={searchParams.dispo === "1"} className="h-4 w-4 accent-[#8D4B00]" />
                   Disponibles uniquement
                 </label>
               </div>
@@ -360,8 +358,8 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
               )}
             </>
           ) : (
-            <div className="mt-10 overflow-hidden rounded-xl border border-dashed border-line-strong bg-raised p-10 text-center" data-reveal="zoom">
-              <span className="float-y mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-gradient text-white shadow-glow">
+            <div className="mt-10 overflow-hidden rounded-xl border border-dashed border-line-strong bg-raised p-10 text-center" data-reveal="up">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand text-white">
                 <KeyIcon className="h-7 w-7" />
               </span>
               <p className="mt-6 font-display text-2xl font-bold text-ink">
@@ -424,7 +422,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
       {/* ========================= GARANTIES + FAQ ========================= */}
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-2">
-          <div data-reveal="left">
+          <div data-reveal="up">
             <p className="eyebrow">Notre engagement</p>
             <h2 className="text-[32px] text-ink sm:text-[42px]">Un cabinet juridique derrière chaque location.</h2>
             <ul className="mt-8 space-y-4">
@@ -481,7 +479,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
       {/* ========================== PROPRIÉTAIRES ========================= */}
       <section>
         <div className="container-x">
-          <div data-reveal="zoom" className="relative overflow-hidden rounded-2xl bg-brand-gradient p-8 text-white shadow-glow sm:p-14">
+          <div data-reveal="up" className="relative overflow-hidden rounded-2xl bg-brand-gradient p-8 text-white shadow-glow sm:p-14">
             <div className="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
               <div>
@@ -497,7 +495,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
                   href={waLink("Bonjour Cabinet M Conseils, je suis propriétaire et je souhaite mettre mon bien en location.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-magnetic
+                 
                   className="btn bg-white text-brand hover:bg-sky/20 hover:text-white"
                 >
                   <WhatsAppIcon className="h-4 w-4" />

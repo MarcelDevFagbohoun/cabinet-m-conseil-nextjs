@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import PropertyCard from "@/components/PropertyCard";
-import Skyline from "@/components/Skyline";
 import SplitWords from "@/components/SplitWords";
 import {
   ArrowIcon,
@@ -12,7 +11,6 @@ import {
   PhoneIcon,
   SearchIcon,
   ShieldIcon,
-  SparkIcon,
   WhatsAppIcon,
 } from "@/components/Icons";
 import { getRentalStats, listProperties, listRentals } from "@/lib/queries";
@@ -25,17 +23,6 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "/" },
 };
-
-const MARQUEE = [
-  "Rédaction de contrats",
-  "Recouvrement de créances",
-  "Conseil juridique",
-  "Maisons à louer",
-  "Vente & achat de biens",
-  "Gestion locative",
-  "Titres fonciers vérifiés",
-  "Veille juridique",
-];
 
 export default async function HomePage() {
   let featured: Awaited<ReturnType<typeof listProperties>> = [];
@@ -73,21 +60,15 @@ export default async function HomePage() {
 
             <p
               className="mt-6 max-w-xl animate-fade-up text-[17px] leading-relaxed text-ink-dim"
-              style={{ animationDelay: "700ms" }}
+              style={{ animationDelay: "150ms" }}
             >
               Nous rédigeons, sécurisons et défendons vos engagements, et nous vous trouvons un
-              logement vérifié. Une seule équipe pour votre{" "}
-              <span className="word-rotator font-semibold text-brand">
-                {["contrat", "créance", "maison à louer", "achat immobilier"].map((w, i) => (
-                  <span key={w} style={{ ["--i" as string]: i }}>
-                    {w}
-                  </span>
-                ))}
-              </span>
+              logement vérifié. Une seule équipe pour vos contrats, vos créances et vos projets
+              immobiliers.
             </p>
 
-            <div className="mt-9 flex animate-fade-up flex-wrap gap-3" style={{ animationDelay: "850ms" }}>
-              <Link href="/maisons-a-louer" data-magnetic className="btn-brand">
+            <div className="mt-9 flex animate-fade-up flex-wrap gap-3" style={{ animationDelay: "250ms" }}>
+              <Link href="/maisons-a-louer" className="btn-brand">
                 <KeyIcon className="h-4 w-4" />
                 Trouver une maison à louer
               </Link>
@@ -95,7 +76,7 @@ export default async function HomePage() {
                 href={waLink("Bonjour Cabinet M Conseils, je souhaite obtenir des renseignements.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-magnetic
+               
                 className="btn-ghost"
               >
                 <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
@@ -134,10 +115,10 @@ export default async function HomePage() {
           <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
             <div className="relative h-[440px] sm:h-[540px]">
               <div
-                data-reveal="mask"
+                data-reveal="up"
                 className="absolute right-0 top-0 h-[78%] w-[80%] overflow-hidden rounded-xl shadow-raise"
               >
-                <div data-parallax="0.06" className="absolute -inset-y-10 inset-x-0">
+                <div className="absolute inset-0">
                   <Image
                     src="/images/conseil-juridique.jpg"
                     alt="Balance de la justice et marteau de juge : le conseil juridique du cabinet"
@@ -151,7 +132,7 @@ export default async function HomePage() {
               </div>
 
               <div
-                data-reveal="mask"
+                data-reveal="up"
                 style={{ ["--d" as string]: "350ms" }}
                 className="absolute bottom-0 left-0 h-[55%] w-[58%] overflow-hidden rounded-xl border-4 border-bg shadow-raise"
               >
@@ -202,22 +183,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================ MARQUEE ============================ */}
-      <section className="relative overflow-hidden bg-dark py-6" aria-label="Nos domaines">
-        <div className="marquee">
-          {[0, 1].map((k) => (
-            <div key={k} className="marquee-track" aria-hidden={k === 1}>
-              {MARQUEE.map((item) => (
-                <span key={item} className="flex shrink-0 items-center gap-12 font-display text-lg font-semibold text-on-dark sm:text-2xl">
-                  {item}
-                  <SparkIcon className="h-5 w-5 text-sky" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* =========================== EXPERTISES =========================== */}
       <section className="py-24">
         <div className="container-x">
@@ -228,7 +193,7 @@ export default async function HomePage() {
                 Cinq domaines, une seule exigence : <span className="draw-underline">votre sécurité.</span>
               </h2>
             </div>
-            <Link href="/services" className="btn-ghost" data-reveal="right">
+            <Link href="/services" className="btn-ghost" data-reveal="up">
               Tous nos services <ArrowIcon className="h-4 w-4" />
             </Link>
           </div>
@@ -247,7 +212,7 @@ export default async function HomePage() {
                   alt={service.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 40vw"
-                  className="object-cover transition duration-[1400ms] ease-out group-hover:scale-110"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/5 transition duration-500 group-hover:via-brand-deep/60" />
                 <div className="relative z-[2]">
@@ -275,8 +240,7 @@ export default async function HomePage() {
           <span />
         </div>
         <div className="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-[220px] w-full opacity-60" />
-
+        
         <div className="container-x relative">
           <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div data-reveal="up">
@@ -289,7 +253,7 @@ export default async function HomePage() {
                 par le cabinet, état des lieux contradictoire. Pas de mauvaise surprise.
               </p>
             </div>
-            <Link href="/maisons-a-louer" data-magnetic className="btn-brand self-start lg:self-end" data-reveal="right">
+            <Link href="/maisons-a-louer" className="btn-brand self-start lg:self-end" data-reveal="up">
               Voir les logements disponibles <ArrowIcon className="h-4 w-4" />
             </Link>
           </div>
@@ -315,7 +279,6 @@ export default async function HomePage() {
               ))}
             </div>
           )}
-          <div className="h-24 sm:h-32" />
         </div>
       </section>
 
@@ -328,7 +291,7 @@ export default async function HomePage() {
                 <p className="eyebrow">Biens immobiliers</p>
                 <h2 className="text-[32px] text-ink sm:text-5xl">Nos biens vérifiés à la une</h2>
               </div>
-              <Link href="/biens-immobiliers" className="btn-ghost" data-reveal="right">
+              <Link href="/biens-immobiliers" className="btn-ghost" data-reveal="up">
                 Voir tous les biens <ArrowIcon className="h-4 w-4" />
               </Link>
             </div>
@@ -378,7 +341,7 @@ export default async function HomePage() {
       {/* ========================= POURQUOI NOUS ========================== */}
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="relative" data-reveal="left">
+          <div className="relative" data-reveal="up">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-raise sm:aspect-[5/4] lg:aspect-[4/5]">
               <Image
                 src="/images/equipe-cabinet.jpg"

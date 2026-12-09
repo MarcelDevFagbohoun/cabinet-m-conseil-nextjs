@@ -29,7 +29,7 @@ export default function AProposPage() {
 
       <section className="pb-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-raise">
+          <div data-reveal="up" className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-raise">
             <Image
               src="/images/equipe-cabinet.jpg"
               alt="L'équipe du Cabinet M Conseils réunie"
@@ -97,7 +97,7 @@ export default function AProposPage() {
 
       <section className="pt-20">
         <div
-          data-reveal="zoom"
+          data-reveal="up"
           className="container-x flex flex-wrap items-center justify-between gap-6"
         >
           <div className="flex w-full flex-wrap items-center justify-between gap-6 rounded-xl border border-line bg-raised p-8 shadow-card sm:p-10">
@@ -112,7 +112,7 @@ export default function AProposPage() {
                 href={waLink("Bonjour Cabinet M Conseils, je souhaite échanger avec votre équipe.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-magnetic
+               
                 className="btn-whatsapp"
               >
                 <WhatsAppIcon className="h-4 w-4" />

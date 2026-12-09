@@ -1,42 +1,29 @@
 import { Fragment } from "react";
 
 /**
- * Titre animé mot par mot (chaque mot monte depuis un masque).
- * Les mots entourés de *astérisques* reçoivent le dégradé de marque.
- * Le texte complet reste lisible par les lecteurs d'écran et les moteurs.
+ * Titre de page : apparition douce d'un bloc.
+ * Les mots entourés de *astérisques* sont mis en valeur dans la couleur de marque.
  */
 export default function SplitWords({
   text,
-  offset = 0,
   highlightClass = "text-gradient",
 }: {
   text: string;
   offset?: number;
   highlightClass?: string;
 }) {
-  const words = text.split(" ");
+  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
   return (
-    <span className="split-words">
-      <span className="sr-only">{text.replace(/\*/g, "")}</span>
-      <span aria-hidden="true">
-        {words.map((raw, i) => {
-          const highlighted = raw.startsWith("*") && raw.endsWith("*");
-          const word = raw.replace(/\*/g, "");
-          return (
-            <Fragment key={i}>
-              <span className="w">
-                <span
-                  style={{ ["--i" as string]: i + offset }}
-                  className={highlighted ? highlightClass : undefined}
-                >
-                  {word}
-                </span>
-              </span>
-              {i < words.length - 1 ? " " : null}
-            </Fragment>
-          );
-        })}
-      </span>
+    <span className="inline-block animate-fade-up">
+      {parts.map((part, i) =>
+        part.startsWith("*") && part.endsWith("*") ? (
+          <span key={i} className={highlightClass}>
+            {part.slice(1, -1)}
+          </span>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        )
+      )}
     </span>
   );
 }

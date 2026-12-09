@@ -85,7 +85,7 @@ export default function ServiceTabs() {
             href={waLink(current.wa)}
             target="_blank"
             rel="noopener noreferrer"
-            data-magnetic
+           
             className="btn-whatsapp mt-8"
           >
             <WhatsAppIcon className="h-4 w-4" />

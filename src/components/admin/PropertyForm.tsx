@@ -325,7 +325,7 @@ export default function PropertyForm({
             </div>
           </div>
           <label className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <input type="checkbox" name="furnished" defaultChecked={Boolean(property?.furnished)} className="h-4 w-4 accent-[#1E3A8A]" />
+            <input type="checkbox" name="furnished" defaultChecked={Boolean(property?.furnished)} className="h-4 w-4 accent-[#8D4B00]" />
             Logement meublé
           </label>
         </section>

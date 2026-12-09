@@ -38,7 +38,7 @@ export default function RentalCard({ property }: { property: Property }) {
               alt={property.title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-              className="object-cover transition duration-[1200ms] ease-out group-hover:scale-110"
+              className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
             />
           ) : (
             <PropertyPlaceholder type={property.type} label="" />

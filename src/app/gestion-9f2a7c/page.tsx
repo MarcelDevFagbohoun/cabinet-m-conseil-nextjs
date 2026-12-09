@@ -35,7 +35,6 @@ export default async function AdminDashboard() {
           hint: `${stats.rentals} au total`,
           href: "/gestion-9f2a7c/biens?transaction=location",
           icon: KeyIcon,
-          tone: "from-brand to-brand-light",
         },
         {
           label: "Biens publiés",
@@ -43,7 +42,6 @@ export default async function AdminDashboard() {
           hint: `${stats.properties} enregistrés · ${stats.closed} vendus/loués`,
           href: "/gestion-9f2a7c/biens",
           icon: HomeIcon,
-          tone: "from-[#7048E8] to-[#9775FA]",
         },
         {
           label: "Messages non lus",
@@ -51,7 +49,6 @@ export default async function AdminDashboard() {
           hint: `${stats.messagesWeek} reçus cette semaine`,
           href: "/gestion-9f2a7c/messages",
           icon: MailIcon,
-          tone: "from-[#0E8AA8] to-sky",
         },
         {
           label: "Articles",
@@ -59,7 +56,6 @@ export default async function AdminDashboard() {
           hint: "Blog juridique",
           href: "/gestion-9f2a7c/blog",
           icon: PenIcon,
-          tone: "from-[#E8590C] to-[#F59F00]",
         },
       ]
     : [];
@@ -72,7 +68,7 @@ export default async function AdminDashboard() {
             {new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "Africa/Porto-Novo" }).format(new Date())}
           </p>
           <h1 className="mt-1 text-3xl text-ink">
-            {greeting()}, {session.name.split(" ")[0]} <span className="inline-block origin-[70%_70%] animate-[wave_2.4s_ease-in-out_.6s_1]">👋</span>
+            {greeting()}, {session.name.split(" ")[0]}
           </h1>
           <p className="mt-1 text-sm text-ink-dim">Voici l&apos;activité du site du cabinet.</p>
         </div>
@@ -100,15 +96,16 @@ export default async function AdminDashboard() {
               <Link
                 key={t.label}
                 href={t.href}
-                className={`group relative overflow-hidden rounded-xl bg-gradient-to-br ${t.tone} p-5 text-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-raise`}
+                className="card group rounded-xl p-5 transition duration-300 hover:border-brand/30 hover:shadow-card"
               >
-                <span className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-150" />
-                <t.icon className="relative h-6 w-6 opacity-90" />
-                <p className="relative mt-4 font-display text-4xl font-extrabold" data-count={t.value}>
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-brand/10 text-brand">
+                  <t.icon className="h-5 w-5" />
+                </span>
+                <p className="mt-4 font-display text-4xl font-bold text-ink" data-count={t.value}>
                   {t.value}
                 </p>
-                <p className="relative mt-1 text-sm font-semibold">{t.label}</p>
-                <p className="relative mt-0.5 text-xs text-white/75">{t.hint}</p>
+                <p className="mt-1 text-sm font-semibold text-ink">{t.label}</p>
+                <p className="mt-0.5 text-xs text-ink-faint">{t.hint}</p>
               </Link>
             ))}
           </div>

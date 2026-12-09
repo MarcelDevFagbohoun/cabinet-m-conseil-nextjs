@@ -204,7 +204,7 @@ export default async function PropertyPage({ params }: { params: { slug: string 
 
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="min-w-0">
-            <div data-reveal="zoom">
+            <div data-reveal="up">
               <Gallery images={images} title={property.title} type={property.type} />
             </div>
 
@@ -343,7 +343,7 @@ export default async function PropertyPage({ params }: { params: { slug: string 
                   href={waLink(interestMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-magnetic
+                 
                   className="btn-whatsapp mt-5 w-full"
                 >
                   <WhatsAppIcon className="h-4 w-4" />

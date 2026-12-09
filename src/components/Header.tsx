@@ -61,7 +61,7 @@ export default function Header() {
             )}
           >
             <Link href="/" className="group flex items-center gap-3" aria-label="Cabinet M Conseils, accueil">
-              <span className="relative grid h-11 w-11 place-items-center rounded-full bg-white shadow-card ring-1 ring-line transition duration-500 group-hover:rotate-[360deg]">
+              <span className="relative grid h-11 w-11 place-items-center rounded-full bg-white shadow-card ring-1 ring-line">
                 <Image
                   src="/images/logo.png"
                   alt=""
@@ -73,7 +73,7 @@ export default function Header() {
               </span>
               <span className="leading-tight">
                 <span className={cn("block font-display text-[16px] font-bold tracking-tight transition-colors", onDark ? "text-white" : "text-ink")}>
-                  Cabinet <span className={onDark ? "text-sky" : "text-gradient"}>M</span> Conseils
+                  Cabinet <span className={onDark ? "text-sky" : "text-brand"}>M</span> Conseils
                 </span>
                 <span className={cn("hidden text-[10.5px] font-semibold uppercase tracking-[0.18em] transition-colors sm:block", onDark ? "text-on-dark-dim" : "text-ink-faint")}>
                   {site.tagline}
@@ -100,9 +100,6 @@ export default function Header() {
                           : "text-ink-dim hover:text-ink"
                     )}
                   >
-                    {item.href === "/maisons-a-louer" && (
-                      <span className="ping-dot absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-sky" />
-                    )}
                     {item.label}
                     <span
                       className={cn(
@@ -120,7 +117,7 @@ export default function Header() {
                 href={waLink("Bonjour Cabinet M Conseils, je souhaite obtenir des renseignements.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-magnetic
+               
                 className="btn-brand hidden !px-5 !py-2.5 sm:inline-flex"
               >
                 <WhatsAppIcon className="h-4 w-4" />
