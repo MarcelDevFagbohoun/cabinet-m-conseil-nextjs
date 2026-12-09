@@ -9,3 +9,7 @@ public/uploads/*
 .DS_Store
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Fichiers d environnement de sauvegarde (secrets)
+.env.save
+.env.*.save
