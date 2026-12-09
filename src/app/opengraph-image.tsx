@@ -18,14 +18,14 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "linear-gradient(135deg, #1b1b1e 0%, #303033 100%)",
-          color: "#f3f0f4",
+          background: "linear-gradient(135deg, #08112B 0%, #1E3A8A 60%, #2563EB 100%)",
+          color: "#F1F5F9",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 700 }}>
           <span>Cabinet </span>
-          <span style={{ color: "#b15f00", margin: "0 8px" }}>M</span>
+          <span style={{ color: "#38BDF8", margin: "0 8px" }}>M</span>
           <span> Conseils</span>
         </div>
 
@@ -33,12 +33,12 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.1, maxWidth: 900 }}>
             Conseils juridiques &amp; immobilier au Bénin
           </div>
-          <div style={{ marginTop: 24, fontSize: 30, color: "#cac6bf" }}>
+          <div style={{ marginTop: 24, fontSize: 30, color: "#BAC8E2" }}>
             Rédaction d&apos;actes · Recouvrement · Conseil · Immobilier vérifié
           </div>
         </div>
 
-        <div style={{ fontSize: 26, color: "#b15f00", fontWeight: 700 }}>
+        <div style={{ fontSize: 26, color: "#38BDF8", fontWeight: 700 }}>
           {site.url.replace(/^https?:\/\//, "")}
         </div>
       </div>

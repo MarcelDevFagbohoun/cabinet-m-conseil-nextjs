@@ -30,15 +30,22 @@ function LoginForm() {
       setError(data.error || "Connexion impossible.");
       return;
     }
-    router.replace(params.get("next") || "/gestion-9f2a7c");
+    // Uniquement une page interne de l'admin (pas de redirection ouverte).
+    const next = params.get("next") || "";
+    router.replace(/^\/gestion-9f2a7c(\/|$)/.test(next) ? next : "/gestion-9f2a7c");
     router.refresh();
   }
 
   return (
-    <form onSubmit={onSubmit} className="card w-full max-w-md space-y-4 p-8">
-      <div>
-        <p className="eyebrow">Espace administrateur</p>
-        <h1 className="text-2xl text-ink">Cabinet M Conseils</h1>
+    <form onSubmit={onSubmit} className="relative w-full max-w-md animate-page-in space-y-4 rounded-2xl border border-white/60 bg-white/85 p-8 shadow-raise backdrop-blur-xl">
+      <div className="text-center">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white shadow-card ring-1 ring-line">
+          <img src="/images/logo.png" alt="" className="h-12 w-12 object-contain" />
+        </span>
+        <p className="eyebrow mt-5">Espace administrateur</p>
+        <h1 className="text-2xl text-ink">
+          Cabinet <span className="text-gradient">M</span> Conseils
+        </h1>
       </div>
 
       <div>
@@ -59,7 +66,7 @@ function LoginForm() {
 
       {error && <p className="text-sm font-semibold text-wine">{error}</p>}
 
-      <button type="submit" disabled={loading} className="btn-gold w-full disabled:opacity-60">
+      <button type="submit" disabled={loading} className="btn-brand w-full disabled:opacity-60">
         {loading ? "Connexion…" : "Se connecter"}
       </button>
     </form>
@@ -68,7 +75,13 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-screen place-items-center bg-bg-alt px-5">
+    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-bg px-5">
+      <div className="aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <Suspense>
         <LoginForm />
       </Suspense>

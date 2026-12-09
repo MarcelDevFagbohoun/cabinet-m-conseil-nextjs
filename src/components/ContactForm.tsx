@@ -87,7 +87,7 @@ export default function ContactForm({
 
       {error && <p className="text-sm font-semibold text-wine">{error}</p>}
 
-      <button type="submit" disabled={status === "sending"} className="btn-gold w-full disabled:opacity-60">
+      <button type="submit" disabled={status === "sending"} className="btn-brand w-full disabled:opacity-60">
         {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
       </button>
       <p className="text-xs text-ink-faint">

@@ -9,6 +9,8 @@ export type SessionPayload = {
   email: string;
   name: string;
   role: "admin" | "editor";
+  /** Version de session du compte (voir admin_users.session_version). */
+  sv?: number;
 };
 
 function secretKey() {

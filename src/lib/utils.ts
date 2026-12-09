@@ -55,3 +55,51 @@ export const DOC_TYPES = [
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
+
+export const RENT_PERIODS = [
+  { value: "mois", label: "par mois", short: "/ mois" },
+  { value: "an", label: "par an", short: "/ an" },
+  { value: "jour", label: "par jour", short: "/ jour" },
+] as const;
+
+/** Loyer + période (« 150 000 FCFA / mois »). */
+export function formatRent(
+  price: number | string | null,
+  unit = "FCFA",
+  period: string | null | undefined = "mois"
+) {
+  const base = formatPrice(price, unit);
+  if (base === "Prix sur demande") return "Loyer sur demande";
+  const short = RENT_PERIODS.find((p) => p.value === period)?.short ?? "/ mois";
+  return `${base} ${short}`;
+}
+
+/** « Disponible immédiatement » / « Disponible le 1 février 2027 ». */
+export function formatAvailability(date: Date | string | null | undefined) {
+  if (!date) return "Disponible immédiatement";
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (Number.isNaN(d.getTime()) || d.getTime() <= Date.now()) return "Disponible immédiatement";
+  return `Disponible le ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(d)}`;
+}
+
+/** Valeur AAAA-MM-JJ pour un <input type="date">. */
+export function toDateInput(date: Date | string | null | undefined) {
+  if (!date) return "";
+  const d = typeof date === "string" ? new Date(date) : date;
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toISOString().slice(0, 10);
+}
+
+/** Résumé local « 3 ch. · 1 salon » à la béninoise. */
+export function roomsSummary(p: { bedrooms?: number | null; living_rooms?: number | null }) {
+  const parts: string[] = [];
+  if (p.bedrooms) parts.push(`${p.bedrooms} chambre${p.bedrooms > 1 ? "s" : ""}`);
+  if (p.living_rooms) parts.push(`${p.living_rooms} salon${p.living_rooms > 1 ? "s" : ""}`);
+  return parts.join(" · ");
+}
+
+/** URL absolue (les images Vercel Blob sont déjà absolues). */
+export function absoluteUrl(url: string | null | undefined, base: string) {
+  if (!url) return undefined;
+  return /^https?:\/\//.test(url) ? url : `${base}${url.startsWith("/") ? "" : "/"}${url}`;
+}

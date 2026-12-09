@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { query, transaction } from "@/lib/db";
 import { requireAdmin } from "@/lib/api";
+import { ensureSchema } from "@/lib/schema";
 import { propertySchema } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 import {
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
     );
   }
 
+  await ensureSchema();
   const data = parsed.data;
   const slug = await uniquePropertySlug(data.slug || slugify(data.title));
   const columns = PROPERTY_COLUMNS.map((c) => `\`${c}\``).join(", ");
@@ -52,6 +54,7 @@ export async function POST(request: Request) {
   });
 
   revalidatePath("/biens-immobiliers");
+  revalidatePath("/maisons-a-louer");
   revalidatePath("/");
   return NextResponse.json({ ok: true, id, slug }, { status: 201 });
 }

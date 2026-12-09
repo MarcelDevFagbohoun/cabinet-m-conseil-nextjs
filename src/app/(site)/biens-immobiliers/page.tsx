@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import PropertyCard from "@/components/PropertyCard";
 import { listProperties, listPropertyCities } from "@/lib/queries";
 import { PROPERTY_TYPES } from "@/lib/utils";
@@ -65,25 +66,24 @@ export default async function PropertiesPage({
   };
 
   return (
-    <section className="py-16 sm:py-20">
+    <>
+    <PageHero
+      eyebrow="Biens immobiliers"
+      title="Parcelles et maisons, *vérifiées* avant d'être proposées."
+      intro="Chaque bien présenté ici a été contrôlé par notre cabinet : titre foncier, bornage, absence de litige. Photos, superficie et documents sont consultables sur chaque fiche."
+    >
+      <Link href="/maisons-a-louer" className="btn-ghost mt-6">Vous cherchez une location ? Voir les maisons à louer →</Link>
+    </PageHero>
+    <section className="pb-16 sm:pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container-x">
-        <p className="eyebrow">Biens immobiliers</p>
-        <h1 className="max-w-3xl text-3xl text-ink sm:text-[42px]">
-          Parcelles et maisons, vérifiées avant d&apos;être proposées.
-        </h1>
-        <p className="mt-4 max-w-2xl text-ink-dim">
-          Chaque bien présenté ici a été contrôlé par notre cabinet : titre foncier, bornage,
-          absence de litige. Photos, superficie et documents sont consultables sur chaque fiche.
-        </p>
-
         {/* Filtres — repliables sur mobile, toujours visibles à partir de sm */}
-        <details open className="group mt-8 sm:mt-10 [&_summary::-webkit-details-marker]:hidden">
+        <details open className="group [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg border border-line bg-raised px-5 py-3.5 text-sm font-bold text-ink sm:hidden">
             Rechercher un bien
-            <span className="text-gold transition-transform duration-300 group-open:rotate-180">▾</span>
+            <span className="text-brand transition-transform duration-300 group-open:rotate-180">▾</span>
           </summary>
-          <form className="filters-panel mt-3 grid gap-3 rounded-lg border border-line bg-raised p-4 sm:mt-0 sm:grid-cols-2 sm:p-5 lg:grid-cols-5">
+          <form className="filters-panel mt-3 grid gap-3 rounded-xl border border-line bg-raised p-4 shadow-card sm:mt-0 sm:grid-cols-2 sm:p-5 lg:grid-cols-5">
             <div className="sm:col-span-2 lg:col-span-1">
               <label className="field-label" htmlFor="q">Recherche</label>
               <input id="q" name="q" defaultValue={searchParams.q} placeholder="Quartier, mot-clé…" className="field" />
@@ -115,7 +115,7 @@ export default async function PropertiesPage({
               </select>
             </div>
             <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
-              <button type="submit" className="btn-gold flex-1">Filtrer</button>
+              <button type="submit" className="btn-brand flex-1">Filtrer</button>
               <Link href="/biens-immobiliers" className="btn-ghost">Effacer</Link>
             </div>
           </form>
@@ -132,7 +132,7 @@ export default async function PropertiesPage({
               {properties.length} bien{properties.length > 1 ? "s" : ""} disponible
               {properties.length > 1 ? "s" : ""}
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-stagger key={JSON.stringify(searchParams)}>
               {properties.map((property, index) => (
                 <PropertyCard key={property.id} property={property} index={index} />
               ))}
@@ -145,10 +145,11 @@ export default async function PropertiesPage({
               Élargissez votre recherche ou contactez-nous : certains biens ne sont pas encore
               publiés en ligne.
             </p>
-            <Link href="/contact" className="btn-gold mt-6">Nous contacter</Link>
+            <Link href="/contact" className="btn-brand mt-6">Nous contacter</Link>
           </div>
         )}
       </div>
     </section>
+    </>
   );
 }

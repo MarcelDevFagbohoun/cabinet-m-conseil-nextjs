@@ -88,8 +88,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container-x max-w-3xl">
         <nav aria-label="Fil d'Ariane" className="mb-6 text-xs text-ink-faint">
-          <Link href="/" className="hover:text-gold">Accueil</Link> ·{" "}
-          <Link href="/blog" className="hover:text-gold">Blog</Link>
+          <Link href="/" className="hover:text-brand">Accueil</Link> ·{" "}
+          <Link href="/blog" className="hover:text-brand">Blog</Link>
         </nav>
 
         <p className="eyebrow">{post.category}</p>
@@ -111,7 +111,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
           <p className="mt-2 text-sm text-ink-dim">
             Notre équipe répond à vos questions et vous oriente vers la bonne démarche.
           </p>
-          <Link href="/contact" className="btn-gold mt-5">Nous écrire</Link>
+          <Link href="/contact" className="btn-brand mt-5">Nous écrire</Link>
         </div>
       </div>
     </article>

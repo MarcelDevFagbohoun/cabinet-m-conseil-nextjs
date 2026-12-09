@@ -9,14 +9,19 @@ var p=document.getElementById('cmc-preloader');if(!p)return;
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce){p.classList.add('is-hidden');return}
 var hide=function(){p.classList.add('is-hidden')};
-window.addEventListener('load',function(){setTimeout(hide,350)});
-setTimeout(hide,2200);
+window.addEventListener('load',function(){setTimeout(hide,600)});
+setTimeout(hide,2600);
 }catch(e){var q=document.getElementById('cmc-preloader');if(q)q.classList.add('is-hidden')}})();`;
 
 export default function Preloader() {
   return (
     <>
       <div id="cmc-preloader" aria-hidden="true">
+        <div className="flex flex-col items-center">
+        <div className="cmc-mark">
+        <svg className="cmc-ring" viewBox="0 0 132 132" fill="none">
+          <circle cx="66" cy="66" r="60" stroke="currentColor" strokeWidth="2" strokeLinecap="round" transform="rotate(-90 66 66)" />
+        </svg>
         <svg
           className="cmc-scale"
           viewBox="0 0 120 130"
@@ -46,6 +51,9 @@ export default function Preloader() {
             </g>
           </g>
         </svg>
+        </div>
+        <p className="cmc-name">Cabinet M Conseils</p>
+        </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: dismissScript }} />
     </>

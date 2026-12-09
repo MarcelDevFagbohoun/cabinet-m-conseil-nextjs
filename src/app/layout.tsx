@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Caslon_Text, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
+import Motion from "@/components/Motion";
 import Preloader from "@/components/Preloader";
 import { site } from "@/lib/site";
 
-const display = Libre_Caslon_Text({
+const display = Sora({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Plus_Jakarta_Sans({
+const body = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-body",
   display: "swap",
 });
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8d4b00",
+  themeColor: "#1E3A8A",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -136,14 +136,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable}`}>
+    <html lang="fr" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
+        {/* Active les animations d'apparition seulement si le JS tourne */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Les images des biens sont servies depuis Vercel Blob */}
         <link rel="preconnect" href="https://blob.vercel-storage.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://blob.vercel-storage.com" />
       </head>
-      <body className="grain">
+      <body>
         <Preloader />
+        <Motion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

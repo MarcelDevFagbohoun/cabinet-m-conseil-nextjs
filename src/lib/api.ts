@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server";
-import { getSession, type SessionPayload } from "./auth";
+import type { SessionPayload } from "./auth";
+import { getAdminSession } from "./session";
 
 /** Garde d'accès pour les Route Handlers d'administration. */
-export async function requireAdmin(): Promise<
-  { ok: true; session: SessionPayload } | { ok: false; response: NextResponse }
-> {
-  const session = await getSession();
+export async function requireAdmin(
+  role?: "admin"
+): Promise<{ ok: true; session: SessionPayload } | { ok: false; response: NextResponse }> {
+  const session = await getAdminSession();
   if (!session) {
     return {
       ok: false,
       response: NextResponse.json({ error: "Non autorisé" }, { status: 401 }),
+    };
+  }
+  if (role === "admin" && session.role !== "admin") {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Réservé aux administrateurs." }, { status: 403 }),
     };
   }
   return { ok: true, session };

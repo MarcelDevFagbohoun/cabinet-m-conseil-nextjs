@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Uploader from "./Uploader";
 import type { PropertyFull } from "@/lib/types";
-import { DOC_TYPES, PROPERTY_STATUS, PROPERTY_TYPES } from "@/lib/utils";
+import { DOC_TYPES, PROPERTY_STATUS, PROPERTY_TYPES, RENT_PERIODS, toDateInput } from "@/lib/utils";
+import { useToast } from "./Toast";
 
 type ImageItem = { url: string; alt: string };
 type DocItem = { label: string; doc_type: string; url: string; is_public: boolean };
@@ -13,8 +14,37 @@ type DocItem = { label: string; doc_type: string; url: string; is_public: boolea
 // Brouillon local : uniquement pour la création (pas d'édition d'un bien existant).
 const DRAFT_KEY = "cmc:draft:property:new";
 
-export default function PropertyForm({ property }: { property?: PropertyFull }) {
+const AMENITY_SUGGESTIONS = [
+  "Compteur SBEE personnel",
+  "Compteur SONEB personnel",
+  "Forage",
+  "Groupe électrogène",
+  "Garage",
+  "Parking",
+  "Gardien",
+  "Clôturée",
+  "Climatisation",
+  "Cuisine équipée",
+  "Balcon",
+  "Terrasse",
+  "Carrelée",
+  "Plafonnée",
+  "Proche du goudron",
+  "Titre foncier",
+];
+
+export default function PropertyForm({
+  property,
+  preset,
+}: {
+  property?: PropertyFull;
+  preset?: { transaction?: string; type?: string };
+}) {
   const router = useRouter();
+  const toast = useToast();
+  const [transaction, setTransaction] = useState<string>(
+    property?.transaction ?? (preset?.transaction === "location" ? "location" : "vente")
+  );
   const isNew = !property;
   const formRef = useRef<HTMLFormElement>(null);
   const [saving, setSaving] = useState(false);
@@ -87,14 +117,21 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
         amenities?: string;
         cover?: string;
       };
-      const form = formRef.current;
-      if (form && draft.fields) {
-        for (const el of Array.from(form.elements)) {
-          const input = el as HTMLInputElement;
-          if (!input.name) continue;
-          if (input.type === "checkbox") input.checked = input.name in draft.fields;
-          else if (input.name in draft.fields) input.value = draft.fields[input.name];
-        }
+      const fields = draft.fields;
+      if (fields) {
+        // La section « location » n'existe qu'une fois la transaction choisie :
+        // on la règle d'abord, puis on remplit les champs au rendu suivant.
+        if (fields.transaction) setTransaction(fields.transaction);
+        setTimeout(() => {
+          const form = formRef.current;
+          if (!form) return;
+          for (const el of Array.from(form.elements)) {
+            const input = el as HTMLInputElement;
+            if (!input.name || input.name === "transaction" || input.type === "hidden") continue;
+            if (input.type === "checkbox") input.checked = input.name in fields;
+            else if (input.name in fields) input.value = fields[input.name];
+          }
+        }, 0);
       }
       if (Array.isArray(draft.images)) setImages(draft.images);
       if (Array.isArray(draft.documents)) setDocuments(draft.documents);
@@ -134,6 +171,7 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
       address: form.get("address"),
       bedrooms: form.get("bedrooms"),
       bathrooms: form.get("bathrooms"),
+      living_rooms: form.get("living_rooms"),
       floors: form.get("floors"),
       year_built: form.get("year_built"),
       amenities: amenities.split(",").map((a) => a.trim()).filter(Boolean),
@@ -143,6 +181,12 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
       cover_image: cover || images[0]?.url || null,
       is_published: form.get("is_published") === "on",
       is_featured: form.get("is_featured") === "on",
+      furnished: form.get("furnished") === "on",
+      rent_period: form.get("rent_period") || "mois",
+      deposit_months: form.get("deposit_months"),
+      advance_months: form.get("advance_months"),
+      agency_fee_months: form.get("agency_fee_months"),
+      available_from: form.get("available_from") || null,
       meta_title: form.get("meta_title"),
       meta_description: form.get("meta_description"),
       images,
@@ -162,10 +206,13 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
 
     if (!response.ok) {
       setError(data.error || "Enregistrement impossible.");
+      toast(data.error || "Enregistrement impossible.", "error");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     clearDraft();
-    router.push("/gestion-9f2a7c/biens");
+    toast(property ? "Bien mis à jour." : "Bien créé.");
+    router.push(transaction === "location" ? "/gestion-9f2a7c/biens?transaction=location" : "/gestion-9f2a7c/biens");
     router.refresh();
   }
 
@@ -178,7 +225,7 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
       )}
 
       {restored && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-gold/30 bg-gold/5 p-3 text-sm text-ink-dim">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brand/30 bg-brand/5 p-3 text-sm text-ink-dim">
           <span>Brouillon non enregistré restauré.</span>
           <button type="button" onClick={discardDraft} className="font-bold text-wine hover:underline">
             Effacer le brouillon
@@ -198,7 +245,7 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label className="field-label" htmlFor="type">Type</label>
-            <select id="type" name="type" defaultValue={property?.type ?? "parcelle"} className="field">
+            <select id="type" name="type" defaultValue={property?.type ?? (PROPERTY_TYPES.some((t) => t.value === preset?.type) ? preset?.type : "parcelle")} className="field">
               {PROPERTY_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
@@ -206,7 +253,7 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
           </div>
           <div>
             <label className="field-label" htmlFor="transaction">Transaction</label>
-            <select id="transaction" name="transaction" defaultValue={property?.transaction ?? "vente"} className="field">
+            <select id="transaction" name="transaction" value={transaction} onChange={(e) => setTransaction(e.target.value)} className="field">
               <option value="vente">À vendre</option>
               <option value="location">À louer</option>
             </select>
@@ -223,8 +270,8 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="field-label" htmlFor="price">Prix</label>
-            <input id="price" name="price" type="number" step="1000" defaultValue={property?.price ?? ""} className="field" />
+            <label className="field-label" htmlFor="price">{transaction === "location" ? "Loyer" : "Prix"}</label>
+            <input id="price" name="price" type="number" min="0" step="any" inputMode="numeric" defaultValue={property?.price ?? ""} className="field" />
           </div>
           <div>
             <label className="field-label" htmlFor="price_unit">Devise</label>
@@ -241,6 +288,53 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
           Afficher « Prix sur demande »
         </label>
       </section>
+
+      {/* Conditions de location */}
+      {transaction === "location" && (
+        <section className="card animate-page-in space-y-4 rounded-xl border-brand-light/30 p-6 ring-1 ring-brand-light/20">
+          <div>
+            <h2 className="text-lg text-ink">Conditions de location</h2>
+            <p className="mt-1 text-xs text-ink-faint">
+              Affichées sur la page « Maisons à louer » et sur la fiche du logement.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div>
+              <label className="field-label" htmlFor="rent_period">Loyer payé</label>
+              <select id="rent_period" name="rent_period" defaultValue={property?.rent_period ?? "mois"} className="field">
+                {RENT_PERIODS.map((p) => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="field-label" htmlFor="advance_months">Avance (mois)</label>
+              <input id="advance_months" name="advance_months" type="number" min="0" max="36" defaultValue={property?.advance_months ?? ""} className="field" />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="deposit_months">Caution (mois)</label>
+              <input id="deposit_months" name="deposit_months" type="number" min="0" max="36" defaultValue={property?.deposit_months ?? ""} className="field" />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="agency_fee_months">Frais d&apos;agence (mois)</label>
+              <input id="agency_fee_months" name="agency_fee_months" type="number" min="0" max="12" defaultValue={property?.agency_fee_months ?? ""} className="field" />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="available_from">Disponible le</label>
+              <input id="available_from" name="available_from" type="date" defaultValue={toDateInput(property?.available_from)} className="field" />
+            </div>
+          </div>
+          <label className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <input type="checkbox" name="furnished" defaultChecked={Boolean(property?.furnished)} className="h-4 w-4 accent-[#1E3A8A]" />
+            Logement meublé
+          </label>
+        </section>
+      )}
+      {transaction !== "location" && (
+        <>
+          <input type="hidden" name="rent_period" value={property?.rent_period ?? "mois"} />
+        </>
+      )}
 
       {/* Localisation */}
       <section className="card space-y-4 p-6">
@@ -264,10 +358,14 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
       {/* Détails maison */}
       <section className="card space-y-4 p-6">
         <h2 className="text-lg text-ink">Détails du bâti (maisons / appartements)</h2>
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
           <div>
             <label className="field-label" htmlFor="bedrooms">Chambres</label>
             <input id="bedrooms" name="bedrooms" type="number" min="0" defaultValue={property?.bedrooms ?? ""} className="field" />
+          </div>
+          <div>
+            <label className="field-label" htmlFor="living_rooms">Salons</label>
+            <input id="living_rooms" name="living_rooms" type="number" min="0" defaultValue={property?.living_rooms ?? ""} className="field" />
           </div>
           <div>
             <label className="field-label" htmlFor="bathrooms">Salles d&apos;eau</label>
@@ -291,6 +389,29 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
             placeholder="Forage, Garage, Clôturée"
             className="field"
           />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {AMENITY_SUGGESTIONS.map((a) => {
+              const list = amenities.split(",").map((x) => x.trim()).filter(Boolean);
+              const on = list.some((x) => x.toLowerCase() === a.toLowerCase());
+              return (
+                <button
+                  key={a}
+                  type="button"
+                  onClick={() =>
+                    setAmenities(
+                      (on ? list.filter((x) => x.toLowerCase() !== a.toLowerCase()) : [...list, a]).join(", ")
+                    )
+                  }
+                  className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                    on ? "border-transparent bg-brand text-white" : "border-line-strong text-ink-dim hover:border-brand-light hover:text-brand"
+                  }`}
+                >
+                  {on ? "✓ " : "+ "}
+                  {a}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -336,13 +457,45 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
                 placeholder="Texte alternatif (SEO)"
                 className="field mt-2 text-xs"
               />
-              <div className="mt-2 flex items-center justify-between text-xs">
+              <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+                <span className="flex gap-1">
+                  <button
+                    type="button"
+                    disabled={index === 0}
+                    onClick={() =>
+                      setImages((prev) => {
+                        const next = [...prev];
+                        [next[index - 1], next[index]] = [next[index], next[index - 1]];
+                        return next;
+                      })
+                    }
+                    className="grid h-6 w-6 place-items-center rounded border border-line-strong disabled:opacity-30"
+                    aria-label="Déplacer vers la gauche"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    disabled={index === images.length - 1}
+                    onClick={() =>
+                      setImages((prev) => {
+                        const next = [...prev];
+                        [next[index + 1], next[index]] = [next[index], next[index + 1]];
+                        return next;
+                      })
+                    }
+                    className="grid h-6 w-6 place-items-center rounded border border-line-strong disabled:opacity-30"
+                    aria-label="Déplacer vers la droite"
+                  >
+                    →
+                  </button>
+                </span>
                 <button
                   type="button"
                   onClick={() => setCover(image.url)}
-                  className={cover === image.url ? "font-bold text-gold" : "text-ink-dim hover:text-gold"}
+                  className={cover === image.url || (!cover && index === 0) ? "font-bold text-brand" : "text-ink-dim hover:text-brand"}
                 >
-                  {cover === image.url ? "Photo principale" : "Définir principale"}
+                  {cover === image.url || (!cover && index === 0) ? "★ Principale" : "Principale"}
                 </button>
                 <button
                   type="button"
@@ -450,15 +603,15 @@ export default function PropertyForm({ property }: { property?: PropertyFull }) 
         </div>
       </section>
 
-      <div className="flex gap-3">
-        <button type="submit" disabled={saving} className="btn-gold disabled:opacity-60">
+      <div className="sticky bottom-0 z-20 -mx-4 flex gap-3 border-t border-line bg-bg/90 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:px-5">
+        <button type="submit" disabled={saving} className="btn-brand disabled:opacity-60">
           {saving ? "Enregistrement…" : property ? "Mettre à jour le bien" : "Créer le bien"}
         </button>
         <button
           type="button"
           onClick={() => {
             clearDraft();
-            router.push("/gestion-9f2a7c/biens");
+            router.push(transaction === "location" ? "/gestion-9f2a7c/biens?transaction=location" : "/gestion-9f2a7c/biens");
           }}
           className="btn-ghost"
         >

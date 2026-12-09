@@ -4,6 +4,7 @@ import { queryOne, execute } from "@/lib/db";
 import { loginSchema } from "@/lib/validation";
 import { SESSION_COOKIE, sessionCookieOptions, signSession } from "@/lib/auth";
 import { clientIp, rateLimit } from "@/lib/api";
+import { ensureSchema } from "@/lib/schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,11 +18,12 @@ type AdminRow = {
   is_active: number;
   failed_attempts: number;
   locked_until: string | null;
+  session_version?: number;
 };
 
 export async function POST(request: Request) {
   const ip = clientIp(request);
-if (!rateLimit(`login:${ip}`, 30, 2 * 60 * 1000).allowed) {
+  if (!rateLimit(`login:${ip}`, 10, 5 * 60 * 1000).allowed) {
     return NextResponse.json(
       { error: "Trop de tentatives. Réessayez dans quelques minutes." },
       { status: 429 }
@@ -34,6 +36,7 @@ if (!rateLimit(`login:${ip}`, 30, 2 * 60 * 1000).allowed) {
   }
 
   const { email, password } = parsed.data;
+  await ensureSchema().catch(() => undefined);
   const user = await queryOne<AdminRow>(
     "SELECT * FROM admin_users WHERE email = ? LIMIT 1",
     [email]
@@ -78,6 +81,7 @@ if (!rateLimit(`login:${ip}`, 30, 2 * 60 * 1000).allowed) {
     email: user.email,
     name: user.full_name,
     role: user.role,
+    sv: Number(user.session_version ?? 0),
   });
 
   const response = NextResponse.json({ ok: true });
