@@ -10,3 +10,7 @@ public/uploads/*
 next-env.d.ts
 tsconfig.tsbuildinfo
 storage/
+
+# Fichiers d environnement de sauvegarde (secrets)
+.env.save
+.env.*.save
