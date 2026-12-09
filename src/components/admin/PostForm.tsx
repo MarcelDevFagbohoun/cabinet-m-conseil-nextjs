@@ -81,7 +81,7 @@ export default function PostForm({ post }: { post?: Post }) {
       <section className="card space-y-4 p-6">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg text-ink">Image de couverture</h2>
-          <Uploader label="Choisir une image" onUploaded={setCover} />
+          <Uploader label="Choisir une image" multiple={false} onUploaded={setCover} />
         </div>
         {cover ? (
           <p className="break-all text-xs text-ink-faint">
@@ -114,7 +114,7 @@ export default function PostForm({ post }: { post?: Post }) {
       </section>
 
       <div className="flex gap-3">
-        <button type="submit" disabled={saving} className="btn-gold disabled:opacity-60">
+        <button type="submit" disabled={saving} className="btn-brand disabled:opacity-60">
           {saving ? "Enregistrement…" : post ? "Mettre à jour" : "Créer l'article"}
         </button>
         <button type="button" onClick={() => router.push("/gestion-9f2a7c/blog")} className="btn-ghost">

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import AdminShell from "@/components/admin/AdminShell";
 import DeleteButton from "@/components/admin/DeleteButton";
-import { getSession } from "@/lib/auth";
+import { requireAdminPage } from "@/lib/session";
 import { listPosts } from "@/lib/queries";
 import { formatDate } from "@/lib/utils";
 
@@ -15,8 +14,7 @@ export default async function AdminBlogPage({
 }: {
   searchParams: { q?: string; page?: string };
 }) {
-  const session = await getSession();
-  if (!session) redirect("/gestion-9f2a7c/login");
+  const session = await requireAdminPage();
 
   const q = (searchParams.q ?? "").trim();
   const page = Math.max(Number(searchParams.page) || 1, 1);
@@ -39,10 +37,10 @@ export default async function AdminBlogPage({
     `/gestion-9f2a7c/blog?${new URLSearchParams({ ...(q ? { q } : {}), page: String(p) })}`;
 
   return (
-    <AdminShell userName={session.name}>
+    <AdminShell userName={session.name} role={session.role}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl text-ink">Articles du blog</h1>
-        <Link href="/gestion-9f2a7c/blog/nouveau" className="btn-gold">
+        <Link href="/gestion-9f2a7c/blog/nouveau" className="btn-brand">
           + Écrire un article
         </Link>
       </div>
@@ -90,7 +88,7 @@ export default async function AdminBlogPage({
               </span>
               <Link
                 href={`/gestion-9f2a7c/blog/${post.id}`}
-                className="text-xs font-bold text-gold hover:underline"
+                className="text-xs font-bold text-brand hover:underline"
               >
                 Modifier
               </Link>

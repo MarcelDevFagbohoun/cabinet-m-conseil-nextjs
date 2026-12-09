@@ -62,7 +62,7 @@ export default function CookieConsent() {
               Nous utilisons un outil de mesure d&apos;audience (Microsoft Clarity) pour comprendre
               l&apos;usage du site et l&apos;améliorer. Il n&apos;est activé qu&apos;avec votre
               accord.{" "}
-              <Link href="/confidentialite" className="font-semibold text-gold underline underline-offset-2">
+              <Link href="/confidentialite" className="font-semibold text-brand underline underline-offset-2">
                 En savoir plus
               </Link>
               .
@@ -71,7 +71,7 @@ export default function CookieConsent() {
               <button onClick={() => decide("denied")} className="btn-ghost !py-2 text-sm">
                 Refuser
               </button>
-              <button onClick={() => decide("granted")} className="btn-gold !py-2 text-sm">
+              <button onClick={() => decide("granted")} className="btn-brand !py-2 text-sm">
                 Accepter
               </button>
             </div>

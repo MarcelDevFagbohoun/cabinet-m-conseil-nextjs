@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import { listPosts } from "@/lib/queries";
 import { formatDate } from "@/lib/utils";
 
@@ -27,34 +28,35 @@ export default async function BlogPage() {
   }
 
   return (
-    <section className="py-16 sm:py-20">
+    <>
+    <PageHero
+      eyebrow="Blog"
+      title="Le droit expliqué *simplement,* dossier après dossier."
+      intro="Nos analyses et informations juridiques utiles, rédigées par le cabinet."
+    />
+    <section className="pb-16 sm:pb-20">
       <div className="container-x">
-        <p className="eyebrow">Blog</p>
-        <h1 className="max-w-3xl text-3xl text-ink sm:text-[42px]">
-          Le droit expliqué simplement, dossier après dossier.
-        </h1>
-        <p className="mt-4 max-w-2xl text-ink-dim">
-          Nos analyses et informations juridiques utiles, rédigées par le cabinet.
-        </p>
 
         {posts.length ? (
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
             {posts.map((post) => (
-              <article key={post.id} className="card overflow-hidden transition hover:-translate-y-1 hover:shadow-raise">
+              <article key={post.id} className="tilt spotlight card group overflow-hidden rounded-xl">
                 <Link href={`/blog/${post.slug}`}>
-                  <div className="relative aspect-[16/10] bg-bg-alt">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-gradient">
                     {post.cover_image ? (
                       <Image
                         src={post.cover_image}
                         alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
+                        className="object-cover transition duration-700 group-hover:scale-[1.03]"
                       />
-                    ) : null}
+                    ) : (
+                      <span className="absolute inset-0 grid place-items-center font-display text-6xl font-extrabold text-white/25">§</span>
+                    )}
                   </div>
                   <div className="p-6">
-                    <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-gold">
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand">
                       {post.category}
                     </p>
                     <h2 className="mt-2 line-clamp-2 text-lg text-ink">{post.title}</h2>
@@ -72,11 +74,12 @@ export default async function BlogPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-12 rounded-lg border border-dashed border-line-strong p-10 text-center text-ink-dim">
+          <p className="rounded-lg border border-dashed border-line-strong p-10 text-center text-ink-dim">
             Les premiers articles arrivent très bientôt.
           </p>
         )}
       </div>
     </section>
+    </>
   );
 }

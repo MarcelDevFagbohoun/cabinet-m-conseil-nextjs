@@ -1,106 +1,93 @@
-<<<<<<< HEAD
 # Cabinet M Conseils — site + espace d'administration
 
-Site vitrine et catalogue immobilier du **Cabinet M Conseils** (Cotonou, Bénin).
+Site vitrine, catalogue immobilier et **Maisons à louer** du Cabinet M Conseils
+(Fidjrossè, Cotonou, Bénin).
 
-- **Next.js 14** (App Router, React Server Components) — rendu serveur pour un SEO optimal
-- **MySQL 8** via `mysql2` — requêtes préparées uniquement
-- **Tailwind CSS** — design repris de la charte du cabinet (crème + orange)
-- **Espace admin** protégé (JWT httpOnly + bcrypt) pour gérer biens, blog et messages
+- **Next.js 14** (App Router, React Server Components), rendu serveur pour le SEO
+- **MySQL 8 / MariaDB** via `mysql2`, avec des requêtes préparées uniquement
+- **Tailwind CSS** avec la palette d'origine du cabinet : cuivre `#8D4B00` sur fond crème
+  `#FBF8FC`, anthracite pour les sections sombres. Polices Sora (titres) et Inter (texte).
+- Design sobre : aplats de couleur, sans effets décoratifs. Animations discrètes uniquement
+  (apparition douce au défilement, compteurs), sans dépendance (`src/components/Motion.tsx`).
+  Elles sont coupées automatiquement si l'appareil demande moins d'animations.
+- **Espace admin** protégé (JWT httpOnly + bcrypt, sessions révocables)
 
 ## Pages publiques
 
 | URL | Contenu |
 | --- | --- |
-| `/` | Accueil : hero, expertises, biens à la une, contact |
-| `/services` | Les 5 services avec sélecteur et lien WhatsApp pré-rempli |
-| `/biens-immobiliers` | Liste filtrable (type, transaction, ville, recherche) |
-| `/biens-immobiliers/[slug]` | Fiche complète : galerie, caractéristiques, documents, note juridique, formulaire |
-| `/blog` et `/blog/[slug]` | Articles publiés depuis l'admin |
-| `/a-propos` | Présentation du cabinet |
-| `/contact` | Coordonnées + formulaire (anti-spam) |
+| `/` | Accueil : présentation, expertises, logements à louer, biens à la une, méthode |
+| `/maisons-a-louer` | Logements à louer avec filtres (type, ville, quartier, chambres, budget, meublé, disponibilité, tri) |
+| `/services` | Les 5 services, onglets reliés aux ancres `#redaction`, `#immobilier`… |
+| `/biens-immobiliers` | Tous les biens (vente et location), filtrables |
+| `/biens-immobiliers/[slug]` | Fiche : galerie plein écran, conditions de location, documents, note juridique |
+| `/blog`, `/blog/[slug]` | Articles publiés depuis l'admin |
+| `/a-propos`, `/contact`, `/confidentialite` | Pages institutionnelles |
 | `/sitemap.xml`, `/robots.txt` | Générés dynamiquement |
 
-## Espace administrateur
+## Espace administrateur : `/gestion-9f2a7c`
 
-`/admin/login` puis :
+| Menu | Ce qu'on y fait |
+| --- | --- |
+| Tableau de bord | Chiffres clés, derniers biens, derniers messages, biens les plus consultés |
+| Maisons à louer | Liste filtrée des locations, avec le bouton « + Ajouter un logement » |
+| Tous les biens | Filtres, publication en un clic, statut, mise à la une, duplication, suppression |
+| Blog | Rédaction et publication d'articles |
+| Messages | Filtres (non lus, demandes sur un bien), recherche, réponse email ou WhatsApp |
+| Utilisateurs | *(administrateurs)* créer, désactiver, changer le rôle, réinitialiser le mot de passe |
+| Mon compte | Modifier son nom et son mot de passe (déconnecte les autres appareils) |
 
-- **/admin** — tableau de bord (compteurs)
-- **/admin/biens** — liste, création, modification, suppression
-  - photos multiples (téléversement), photo principale, textes alternatifs
-  - documents (titre foncier, plan, convention…) publics ou internes
-  - champs maison : chambres, salles d'eau, niveaux, année, équipements
-  - champs SEO : slug, titre et description
-- **/admin/blog** — rédaction et publication d'articles
-- **/admin/messages** — messages reçus via le formulaire
+Champs propres à la location : loyer par mois, par an ou par jour, avance, caution, frais
+d'agence (en mois), date de disponibilité, meublé, nombre de salons.
 
 ## Installation
 
 ```bash
-# 1. Dépendances
 npm install
-
-# 2. Configuration
-cp .env.example .env
-#   → renseigner DB_* et générer AUTH_SECRET :
-#     openssl rand -hex 32
-
-# 3. Base de données (crée la base et les tables)
-npm run db:init
-
-# 4. Compte administrateur
-npm run admin:create -- admin@cabinetmconseils.com "MotDePasseTresFort!2026" "Administrateur"
-
-# 5. Démarrage
-npm run dev      # http://localhost:3000
+cp .env.example .env        # renseigner DB_* et AUTH_SECRET (openssl rand -hex 32)
+npm run db:init             # nouvelle base : crée les tables
+npm run db:migrate          # base existante : ajoute les colonnes « location »
+npm run admin:create -- admin@cabinetmconseil.com "MotDePasseTresFort!2026" "Administrateur"
+npm run dev                 # http://localhost:3000
 ```
 
-Mise en production :
+> Les colonnes manquantes sont aussi ajoutées **automatiquement** au premier
+> besoin (`src/lib/schema.ts`). `npm run db:migrate` sert à le faire explicitement.
 
-```bash
-npm run build
-npm run start    # port 3000 (à placer derrière Nginx + HTTPS)
-```
+### Photos et documents
 
-## Sécurité mise en place
+- **Sur Vercel** : définir `BLOB_READ_WRITE_TOKEN`. Les fichiers vont alors sur Vercel Blob.
+- **Sur un VPS** : sans ce jeton, les fichiers sont enregistrés sur le disque du serveur
+  (`storage/uploads`, ou le dossier indiqué par `UPLOAD_DIR`) et servis par `/uploads/...`.
+  Ce dossier doit être persistant et sauvegardé.
 
-- Mots de passe hachés **bcrypt** (coût 12), jamais stockés en clair
-- Session **JWT signée HS256** dans un cookie `httpOnly`, `SameSite=Lax`, `Secure` en production, expiration 8 h
-- Middleware de protection sur `/admin/**` et `/api/admin/**`
-- Verrouillage du compte après 5 tentatives échouées (15 minutes)
-- Limitation de débit sur la connexion et le formulaire de contact
-- **Requêtes préparées partout** + `multipleStatements: false` (anti-injection SQL)
-- Validation stricte des entrées avec **Zod** (client et serveur)
-- Téléversements : types autorisés JPG/PNG/WEBP/PDF uniquement, 8 Mo max, nom de fichier régénéré côté serveur
-- En-têtes de sécurité HTTP (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`)
-- IP des messages stockée hachée (SHA-256), jamais en clair
-- `/admin` et `/api` exclus de l'indexation
+## Sécurité
 
-## SEO
-
-- Métadonnées uniques par page (`title`, `description`, canonical, Open Graph, Twitter Card)
-- Données structurées JSON-LD : `LegalService`, `RealEstateListing`, `BlogPosting`, `ItemList`
-- `sitemap.xml` dynamique (pages + biens + articles) et `robots.txt`
-- Rendu serveur, images `next/image` optimisées, polices `next/font` sans requête externe bloquante
+- Mots de passe hachés **bcrypt** (coût 12). Politique : 10 caractères minimum, avec
+  majuscule, minuscule et chiffre.
+- Session **JWT HS256** en cookie `httpOnly`, `SameSite=Lax`, `Secure` en production, valable 8 h.
+- Chaque requête admin vérifie en base que le compte est actif et que sa session n'a pas
+  été révoquée (`session_version`). Un changement de mot de passe ou une désactivation
+  coupe immédiatement les sessions ouvertes.
+- Rôles : un **éditeur** gère les biens, le blog et les messages ; un **administrateur**
+  gère en plus les comptes. Il est impossible de supprimer, désactiver ou rétrograder le
+  dernier administrateur actif, ou son propre compte.
+- Verrouillage du compte après 5 échecs (15 min). Limitation de débit sur la connexion et
+  sur le formulaire de contact.
+- Requêtes préparées partout, avec `multipleStatements: false`. Validation **Zod** de toutes
+  les entrées.
+- Téléversements : signature binaire vérifiée (JPG, PNG, WEBP, PDF), 8 Mo maximum, nom
+  régénéré côté serveur, protection contre la traversée de répertoire.
+- Redirection après connexion limitée aux pages de l'admin (pas de redirection ouverte).
 
 ## Arborescence
 
 ```
-db/                  schema.sql, seed.sql
-scripts/             init-db.mjs, create-admin.mjs
-src/app/(site)/      pages publiques
-src/app/admin/       espace d'administration
-src/app/api/         routes API (admin + contact)
-src/components/      composants UI
-src/lib/             db, auth, validation, requêtes, utilitaires
-public/uploads/      fichiers téléversés (à sauvegarder)
+db/                    schema.sql, seed.sql
+scripts/               init-db.mjs, migrate.mjs, create-admin.mjs
+src/app/(site)/        pages publiques (dont maisons-a-louer)
+src/app/gestion-9f2a7c espace d'administration
+src/app/api/           routes API (admin, contact, compteur de vues)
+src/components/        composants UI (Motion, RentalCard, Gallery…)
+src/lib/               db, auth, session, schema (migrations), requêtes, validation
 ```
-
-## Hébergement conseillé
-
-VPS ou hébergement Node.js (Node 18.17+) avec MySQL 8 :
-`npm run build` puis `npm run start` derrière Nginx (HTTPS obligatoire pour le cookie `Secure`).
-Le dossier `public/uploads` doit être persistant et inclus dans les sauvegardes.
-=======
-# cabinet-m-conseil-nextjs
->>>>>>> 38095222afcb1bc6c1f135ee4126eff798ca6f5e

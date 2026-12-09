@@ -14,6 +14,7 @@ export type Property = {
   address: string | null;
   bedrooms: number | null;
   bathrooms: number | null;
+  living_rooms?: number | null;
   floors: number | null;
   year_built: number | null;
   amenities: string[] | null;
@@ -23,6 +24,13 @@ export type Property = {
   cover_image: string | null;
   is_published: number;
   is_featured: number;
+  furnished?: number;
+  rent_period?: "mois" | "an" | "jour";
+  deposit_months?: number | null;
+  advance_months?: number | null;
+  agency_fee_months?: number | null;
+  available_from?: string | Date | null;
+  views?: number;
   meta_title: string | null;
   meta_description: string | null;
   created_at: string;
@@ -77,4 +85,6 @@ export type ContactMessage = {
   property_id: number | null;
   is_read: number;
   created_at: string;
+  property_title?: string | null;
+  property_slug?: string | null;
 };

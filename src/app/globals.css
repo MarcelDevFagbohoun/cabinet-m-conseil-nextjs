@@ -3,35 +3,29 @@
 @tailwind utilities;
 
 :root {
-  /* Palette "Terre de Conseil" (DESIGN.md), exprimée en triplets RVB pour
-     permettre les modificateurs d'opacité Tailwind (ex. bg-gold/15). */
-  --bg: 251 248 252;
-  --bg-alt: 240 237 241;
+  /* Palette d'origine « Terre de Conseil » (cuivre sur fond crème),
+     en triplets RVB pour les modificateurs d'opacité Tailwind. */
+  --bg: 251 248 252; /* #FBF8FC */
+  --bg-alt: 243 239 236;
   --bg-raised: 255 255 255;
   --bg-raised-2: 245 243 246;
 
-  --gold: 141 75 0;
-  --gold-light: 177 95 0;
-  --gold-deep: 110 57 0;
+  --brand: 141 75 0; /* #8D4B00 cuivre */
+  --brand-light: 177 95 0; /* #B15F00 */
+  --brand-deep: 110 57 0; /* #6E3900 */
+  --sky: 226 178 122; /* accent clair sur fond sombre #E2B27A */
 
   --ink: 27 27 30;
   --ink-dim: 85 67 54;
-  --ink-faint: 136 115 100;
+  --ink-faint: 112 94 81;
 
   --wine: 186 26 26;
+  --success: 4 120 87;
+  --warning: 180 83 9;
 
-  --dark: 48 48 51;
+  --dark: 38 36 38; /* anthracite */
   --on-dark: 243 240 244;
   --on-dark-dim: 202 198 191;
-
-  --secondary: 96 94 89;
-  --secondary-container: 230 226 219;
-  --on-secondary-container: 102 100 95;
-  --tertiary: 144 72 33;
-  --tertiary-container: 175 95 54;
-  --error-container: 255 218 214;
-  --on-error-container: 147 0 10;
-  --outline-variant: 219 194 176;
 
   --line: rgba(85, 67, 54, 0.12);
   --line-strong: rgba(85, 67, 54, 0.22);
@@ -40,6 +34,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -47,21 +42,28 @@
     color: rgb(var(--ink));
     font-family: var(--font-body), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display), Georgia, serif;
+    font-family: var(--font-display), system-ui, sans-serif;
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background: rgb(var(--gold));
+    background: rgb(var(--brand-light));
     color: #fff;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid rgb(var(--brand-light));
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
@@ -71,92 +73,285 @@
   }
 
   .eyebrow {
-    @apply mb-4 inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-gold;
+    @apply mb-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-brand-light;
+  }
+  .eyebrow-dark {
+    @apply text-sky;
+  }
+
+  .text-gradient {
+    color: rgb(var(--brand));
+  }
+  .text-gradient-light {
+    color: rgb(var(--sky));
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-300;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-bold transition duration-300;
   }
 
-  .btn-gold {
-    @apply btn text-white shadow-card;
-    background: linear-gradient(135deg, rgb(var(--gold)), rgb(var(--gold-deep)));
-  }
-
-  .btn-gold:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
+  .btn-brand {
+    @apply btn bg-brand text-white hover:bg-brand-deep;
   }
 
   .btn-ghost {
-    @apply btn border border-line-strong bg-transparent text-ink hover:bg-bg-alt;
+    @apply btn border border-line-strong bg-white/70 text-ink backdrop-blur hover:border-brand/40 hover:bg-white hover:text-brand;
   }
 
   .btn-dark {
-    @apply btn bg-dark text-on-dark hover:bg-ink;
+    @apply btn bg-dark text-on-dark hover:bg-brand-deep;
+  }
+
+  .btn-light {
+    @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-white hover:brightness-95;
   }
 
   .card {
-    @apply rounded-lg border border-line bg-raised shadow-card;
+    @apply rounded-lg border border-line bg-raised;
+  }
+
+  .glass {
+    @apply border border-white/40 bg-white/70 backdrop-blur-xl;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-white/[0.06] backdrop-blur-xl;
   }
 
   .badge {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest;
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider;
   }
 
   .field-label {
-    @apply mb-1.5 block text-xs font-bold uppercase tracking-widest text-ink-dim;
+    @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-dim;
   }
 
   .field {
-    @apply w-full rounded-md border border-line-strong bg-raised px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-gold focus:ring-2 focus:ring-gold/25;
+    @apply w-full rounded-md border border-line-strong bg-raised px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint/70 focus:border-brand-light focus:ring-4 focus:ring-brand-light/15;
   }
 
   .prose-cmc {
     @apply text-[16.5px] leading-[1.85] text-ink-dim;
   }
-
   .prose-cmc p {
     @apply mb-5;
   }
-
   .prose-cmc h2 {
     @apply mb-3 mt-9 text-2xl text-ink;
   }
-
   .prose-cmc h3 {
     @apply mb-2 mt-7 text-xl text-ink;
   }
-
   .prose-cmc ul {
     @apply mb-5 list-disc space-y-2 pl-5;
   }
-
   .prose-cmc a {
-    @apply font-semibold text-gold underline underline-offset-4;
+    @apply font-semibold text-brand-light underline underline-offset-4;
   }
 }
 
-/* Panneau de filtres : repliable sur mobile, toujours déployé à partir de sm
-   (on force l'affichage même si le <details> a été refermé sur petit écran). */
+/* Panneau de filtres : repliable sur mobile, toujours déployé à partir de sm */
 @media (min-width: 640px) {
   .filters-panel {
     display: grid !important;
   }
 }
 
-/* Texture grain discrète sur le fond crème */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ======================================================================
+   Animations : sobres et utiles uniquement
+   - apparition douce au défilement ([data-reveal], [data-stagger])
+   - compteurs, barre de lecture, transitions de page
+   Les anciens effets décoratifs (aurore, 3D, halo, reflets…) sont neutralisés.
+   ====================================================================== */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-/* Préchargeur : balance de justice (SVG + CSS, aucune ressource externe) */
+html.js [data-stagger] > * {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+html.js [data-stagger].is-visible > * {
+  opacity: 1;
+  translate: none;
+}
+html.js [data-stagger].is-visible > *:nth-child(2) { transition-delay: 60ms; }
+html.js [data-stagger].is-visible > *:nth-child(3) { transition-delay: 120ms; }
+html.js [data-stagger].is-visible > *:nth-child(4) { transition-delay: 180ms; }
+html.js [data-stagger].is-visible > *:nth-child(n + 5) { transition-delay: 240ms; }
+
+/* Titre : simple apparition, sans découpage mot par mot */
+.split-words { display: inline; }
+
+/* Effets décoratifs neutralisés (classes conservées dans le balisage) */
+.aurora,
+.scroll-cue { display: none !important; }
+.bg-grid,
+.bg-grid-dark { background: none !important; }
+.tilt,
+.tilt.is-tilting { transform: none !important; }
+.spotlight::before,
+.shine-border::after,
+.ping-dot::after { content: none !important; }
+.float-y,
+.float-y-slow { animation: none !important; }
+
+/* Cartes : survol discret */
+.tilt:hover,
+.spotlight.card:hover { box-shadow: 0 14px 34px -16px rgb(var(--brand) / 0.28); }
+
+.draw-underline {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--brand) / 0.35);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+/* ======================================================================
+   3D — page d'accueil uniquement (.home-3d)
+   ====================================================================== */
+
+/* Scène du hero : les calques sont à des profondeurs différentes (--z) et la
+   scène pivote doucement selon la souris (--sx / --sy posées par Motion). */
+.scene-3d {
+  perspective: 1400px;
+}
+.scene-3d-enter {
+  transform-style: preserve-3d;
+  animation: scene-enter 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.scene-3d-inner {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--sy, 0deg)) rotateY(var(--sx, 0deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.layer-3d {
+  transform: translateZ(var(--z, 0px));
+}
+@keyframes scene-enter {
+  from { opacity: 0; transform: rotateY(-22deg) rotateX(12deg) translateZ(-120px); }
+  to { opacity: 1; transform: none; }
+}
+/* Écrans tactiles : léger balancement automatique à la place de la souris */
+@media (hover: none) {
+  .scene-3d-inner { animation: scene-idle 9s ease-in-out infinite alternate; }
+}
+@keyframes scene-idle {
+  from { transform: rotateX(3deg) rotateY(-7deg); }
+  to { transform: rotateX(-2deg) rotateY(7deg); }
+}
+
+/* Cartes inclinables (réactivées seulement sur l'accueil) */
+.home-3d .tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  will-change: transform;
+}
+.home-3d .tilt.is-tilting {
+  transition: transform 0.1s linear, box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px -28px rgb(var(--brand) / 0.45);
+}
+/* Reflet de lumière qui suit l'inclinaison */
+.home-3d .tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.home-3d .tilt.is-tilting::after { opacity: 1; }
+.home-3d .tilt { position: relative; }
+
+/* Entrée en cascade avec bascule 3D */
+html.js [data-stagger="3d"] {
+  perspective: 1400px;
+}
+html.js [data-stagger="3d"] > * {
+  rotate: x 28deg;
+  translate: 0 40px;
+  transform-origin: 50% 0%;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+html.js [data-stagger="3d"].is-visible > * {
+  rotate: none;
+  translate: none;
+}
+
+/* Pastilles des étapes : demi-tour en 3D au survol */
+.coin-3d {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+li:hover > .coin-3d {
+  transform: perspective(600px) rotateY(180deg);
+}
+.coin-3d > svg {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+li:hover > .coin-3d > svg {
+  transform: rotateY(180deg); /* l'icône reste lisible à l'endroit */
+}
+
+#scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  background: rgb(var(--brand));
+  pointer-events: none;
+}
+
+.menu-in > * {
+  animation: menu-item 0.35s ease both;
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ======================================================================
+   Préchargeur : balance de justice + anneau qui se dessine
+   ====================================================================== */
 #cmc-preloader {
   position: fixed;
   inset: 0;
@@ -164,25 +359,51 @@
   display: grid;
   place-items: center;
   background: rgb(var(--bg));
-  /* Filet de sécurité : se retire seul même si le script échoue */
-  animation: cmc-pre-out 0.5s ease 1.15s forwards;
+  animation: cmc-pre-out 0.6s ease 1.5s forwards;
 }
 #cmc-preloader.is-hidden {
-  animation: none;
-  opacity: 0;
-  visibility: hidden;
+  animation: cmc-pre-curtain 0.7s cubic-bezier(0.77, 0, 0.18, 1) forwards;
   pointer-events: none;
 }
+#cmc-preloader .cmc-mark {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+}
+#cmc-preloader .cmc-ring {
+  position: absolute;
+  inset: 0;
+  color: rgb(var(--brand) / 0.5);
+}
+#cmc-preloader .cmc-ring circle {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: cmc-ring-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
 #cmc-preloader .cmc-scale {
-  width: 84px;
-  height: 92px;
-  color: rgb(var(--gold));
-  will-change: transform, opacity;
-  animation: cmc-pre-pop 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  width: 70px;
+  height: 76px;
+  color: rgb(var(--brand));
+  animation: cmc-pre-pop 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 #cmc-preloader .cmc-beam {
   transform-origin: 60px 31px;
   animation: cmc-beam-settle 1.15s cubic-bezier(0.3, 0.85, 0.25, 1) both;
+}
+#cmc-preloader .cmc-name {
+  margin-top: 18px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-dim));
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+@keyframes cmc-ring-draw {
+  to { stroke-dashoffset: 0; }
 }
 @keyframes cmc-beam-settle {
   0% { transform: rotate(-15deg); }
@@ -192,26 +413,42 @@
   100% { transform: rotate(0); }
 }
 @keyframes cmc-pre-pop {
-  0% { opacity: 0; transform: scale(0.82); }
-  14% { opacity: 1; }
-  80% { transform: scale(1); }
-  100% { transform: scale(1.05); opacity: 0; }
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
 }
 @keyframes cmc-pre-out {
   to { opacity: 0; visibility: hidden; }
 }
+@keyframes cmc-pre-curtain {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
 
+/* ======================================================================
+   Accessibilité : moins d'animations demandé par le système
+   ====================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  #cmc-preloader {
-    animation: none;
-    opacity: 0;
-    visibility: hidden;
+  html.js [data-reveal],
+  html.js [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
   }
+  .scene-3d-inner,
+  .home-3d .tilt { transform: none !important; animation: none !important; }
+  #cmc-preloader { display: none; }
 }

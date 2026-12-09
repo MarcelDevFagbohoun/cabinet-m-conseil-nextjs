@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import PageHero from "@/components/PageHero";
+import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contactez le Cabinet M Conseils à Cotonou : WhatsApp, téléphone ou formulaire. Réponse rapide pour vos besoins juridiques et immobiliers au Bénin.",
+    "Contactez le Cabinet M Conseils à Cotonou (Fidjrossè) : WhatsApp, téléphone ou formulaire. Réponse rapide pour vos besoins juridiques et immobiliers au Bénin.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Cabinet M Conseils",
@@ -15,44 +17,72 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const channels = [
+    {
+      icon: WhatsAppIcon,
+      label: "WhatsApp",
+      value: site.whatsappDisplay,
+      href: waLink("Bonjour Cabinet M Conseils, je souhaite obtenir des renseignements."),
+      external: true,
+      tone: "bg-whatsapp",
+    },
+    {
+      icon: PhoneIcon,
+      label: "Téléphone / Bureau",
+      value: site.phoneDisplay,
+      href: site.phoneHref,
+      external: false,
+      tone: "bg-brand-gradient",
+    },
+    {
+      icon: PinIcon,
+      label: "Adresse",
+      value: site.address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Commissariat Adjaha Fidjrossè Cotonou")}`,
+      external: true,
+      tone: "bg-dark",
+    },
+  ];
+
   return (
-    <section className="py-16 sm:py-20">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h1 className="text-3xl text-ink sm:text-[42px]">Parlons de votre dossier.</h1>
-          <p className="mt-4 text-ink-dim">
-            Une question, un contrat à sécuriser, un bien à vendre ou à acheter ? Décrivez-nous
-            votre besoin, nous revenons vers vous rapidement.
-          </p>
-
-          <dl className="mt-10 space-y-5 text-sm">
-            <div>
-              <dt className="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">WhatsApp</dt>
-              <dd className="mt-1 text-ink">
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Parlons de votre *dossier.*"
+        intro="Une question, un contrat à sécuriser, un logement à louer ou un bien à acheter ? Décrivez-nous votre besoin, nous revenons vers vous rapidement."
+      />
+      <section className="pb-8">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <ul className="space-y-4" data-stagger>
+            {channels.map((c) => (
+              <li key={c.label}>
                 <a
-                  className="hover:underline"
-                  href={waLink("Bonjour Cabinet M Conseils, je souhaite obtenir des renseignements.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={c.href}
+                  target={c.external ? "_blank" : undefined}
+                  rel={c.external ? "noopener noreferrer" : undefined}
+                  className="spotlight card group flex items-center gap-4 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-raise"
                 >
-                  {site.whatsappDisplay}
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full text-white ${c.tone}`}>
+                    <c.icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-[0.18em] text-brand-light">{c.label}</span>
+                    <span className="mt-0.5 block font-semibold text-ink">{c.value}</span>
+                  </span>
                 </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Téléphone / Bureau</dt>
-              <dd className="mt-1 text-ink">{site.phone}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Adresse</dt>
-              <dd className="mt-1 text-ink">{site.city}</dd>
-            </div>
-          </dl>
-        </div>
+              </li>
+            ))}
+            <li className="rounded-lg bg-brand/[0.06] p-5 text-sm text-ink-dim">
+              Pour une visite de logement, précisez dans votre message le bien qui vous intéresse et vos
+              disponibilités.
+            </li>
+          </ul>
 
-        <ContactForm />
-      </div>
-    </section>
+          <div data-reveal="up">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

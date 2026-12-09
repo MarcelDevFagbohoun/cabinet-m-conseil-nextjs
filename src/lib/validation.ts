@@ -37,6 +37,7 @@ export const propertySchema = z.object({
   address: optionalString(255),
   bedrooms: optionalNumber,
   bathrooms: optionalNumber,
+  living_rooms: optionalNumber,
   floors: optionalNumber,
   year_built: optionalNumber,
   amenities: z.array(z.string().trim().max(80)).max(30).default([]),
@@ -46,6 +47,19 @@ export const propertySchema = z.object({
   cover_image: optionalString(255),
   is_published: z.coerce.boolean().default(false),
   is_featured: z.coerce.boolean().default(false),
+  furnished: z.coerce.boolean().default(false),
+  rent_period: z.enum(["mois", "an", "jour"]).default("mois"),
+  deposit_months: optionalNumber,
+  advance_months: optionalNumber,
+  agency_fee_months: optionalNumber,
+  available_from: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date de disponibilité invalide")
+    .optional()
+    .or(z.literal(""))
+    .nullable()
+    .transform((v) => (v ? v : null)),
   meta_title: optionalString(190),
   meta_description: optionalString(320),
   images: z
@@ -68,6 +82,43 @@ export const propertySchema = z.object({
     )
     .max(30)
     .default([]),
+});
+
+export const quickUpdateSchema = z
+  .object({
+    is_published: z.boolean().optional(),
+    is_featured: z.boolean().optional(),
+    status: z.enum(["disponible", "reserve", "vendu", "loue"]).optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, "Aucune modification.");
+
+export const passwordSchema = z
+  .string()
+  .min(10, "Le mot de passe doit contenir au moins 10 caractères.")
+  .max(200)
+  .refine((v) => /[a-z]/.test(v) && /[A-Z]/.test(v) && /\d/.test(v), {
+    message: "Le mot de passe doit contenir une minuscule, une majuscule et un chiffre.",
+  });
+
+export const accountSchema = z.object({
+  full_name: z.string().trim().min(2, "Nom trop court").max(120),
+  current_password: z.string().min(1, "Mot de passe actuel requis").max(200),
+  new_password: passwordSchema.optional().or(z.literal("")),
+});
+
+export const userCreateSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Email invalide").max(190),
+  full_name: z.string().trim().min(2, "Nom trop court").max(120),
+  role: z.enum(["admin", "editor"]),
+  password: passwordSchema,
+});
+
+export const userUpdateSchema = z.object({
+  full_name: z.string().trim().min(2).max(120).optional(),
+  role: z.enum(["admin", "editor"]).optional(),
+  is_active: z.boolean().optional(),
+  password: passwordSchema.optional(),
+  unlock: z.boolean().optional(),
 });
 
 export const postSchema = z.object({

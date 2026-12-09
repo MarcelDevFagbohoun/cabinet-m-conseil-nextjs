@@ -2,14 +2,19 @@ export const site = {
   name: "Cabinet M Conseils",
   tagline: "Conseils juridiques & immobilier",
   description:
-    "Rédaction de contrats, recouvrement de créances, conseil juridique et immobilier vérifié à Cotonou et partout au Bénin. Cabinet M Conseils, plus de 13 ans d'expérience.",
+    "Rédaction de contrats, recouvrement de créances, conseil juridique et immobilier vérifié à Cotonou et partout au Bénin. Cabinet M Conseils, 15 ans d'expérience.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://cabinetmconseil.com",
   whatsapp: "2290195380006",
   whatsappDisplay: "+229 01 95 38 00 06",
   phone: "01 69 58 81 81",
+  phoneDisplay: "+229 01 69 58 81 81",
+  phoneHref: "tel:+2290169588181",
   // À confirmer par le cabinet (utilisé dans la politique de confidentialité).
   email: "contact@cabinetmconseil.com",
   city: "Cotonou, République du Bénin",
+  address: "Fidjrossè, en face du Commissariat Adjaha, Cotonou",
+  slogan: "Votre projet, notre priorité !",
+  years: 15,
   linkedin: "https://www.linkedin.com/",
   facebook: "https://www.facebook.com/",
 };
@@ -21,6 +26,7 @@ export function waLink(message: string) {
 export const nav = [
   { href: "/", label: "Accueil" },
   { href: "/services", label: "Services" },
+  { href: "/maisons-a-louer", label: "Maisons à louer" },
   { href: "/biens-immobiliers", label: "Biens immobiliers" },
   { href: "/blog", label: "Blog" },
   { href: "/a-propos", label: "À propos" },
@@ -43,7 +49,7 @@ export const services = [
       "Baux, statuts de société, actes divers",
       "Relecture et sécurisation de documents existants",
     ],
-    image: "/images/image1.jpeg",
+    image: "/images/redaction-contrats.jpg",
     wa: "Bonjour Cabinet M Conseils, je souhaite être accompagné(e) pour la rédaction d'un contrat / acte juridique. Pouvez-vous m'en dire plus ?",
   },
   {
@@ -61,7 +67,7 @@ export const services = [
       "Mise en demeure et procédures judiciaires si nécessaire",
       "Suivi rigoureux jusqu'au règlement du dossier",
     ],
-    image: "/images/image2.jpeg",
+    image: "/images/recouvrement-relances.jpg",
     wa: "Bonjour Cabinet M Conseils, j'ai besoin d'aide pour le recouvrement d'une créance. Pouvez-vous m'accompagner ?",
   },
   {
@@ -79,7 +85,7 @@ export const services = [
       "Accompagnement à la création d'entreprise",
       "Assistance en cas de litige",
     ],
-    image: "/images/image3.jpeg",
+    image: "/images/conseil-juridique.jpg",
     wa: "Bonjour Cabinet M Conseils, je souhaite un conseil et une assistance juridique. Pouvez-vous m'accompagner ?",
   },
   {
@@ -97,7 +103,7 @@ export const services = [
       "Rédaction et sécurisation des actes de vente",
       "Gestion locative et suivi transparent",
     ],
-    image: "/images/image4.jpeg",
+    image: "/images/immobilier-remise-cles.jpg",
     wa: "Bonjour Cabinet M Conseils, j'ai un projet de vente/achat ou de gestion d'un bien immobilier. Pouvez-vous m'accompagner ?",
   },
   {
@@ -115,7 +121,7 @@ export const services = [
       "Notes d'information claires et accessibles",
       "Alertes sur les évolutions qui vous concernent",
     ],
-    image: "/images/image5.jpeg",
+    image: "/images/veille-juridique.jpg",
     wa: "Bonjour Cabinet M Conseils, je souhaite recevoir des informations juridiques utiles à ma situation.",
   },
 ];
