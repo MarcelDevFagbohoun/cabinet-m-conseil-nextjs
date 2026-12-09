@@ -119,13 +119,13 @@ export default async function HomePage() {
             <div className="scene-3d-enter">
             <div className="scene-3d-inner relative h-[440px] sm:h-[540px]">
               <div
-                className="layer-3d absolute right-0 top-0 h-[78%] w-[80%] overflow-hidden rounded-xl shadow-raise"
+                className="layer-3d absolute right-0 top-0 h-[88%] w-[94%] overflow-hidden rounded-xl shadow-raise"
                 style={{ ["--z" as string]: "0px" }}
               >
                 <div className="absolute inset-0">
                   <Image
-                    src={photos.signature.src}
-                    alt={photos.signature.alt}
+                    src="/images/remise-cles-cabinet.jpg"
+                    alt="Un conseiller du Cabinet M Conseils remet les clés d'un logement à une cliente"
                     fill
                     sizes="(max-width: 1024px) 80vw, 40vw"
                     className="object-cover"
@@ -135,19 +135,6 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-tr from-brand/40 via-transparent to-transparent" />
               </div>
 
-              <div
-                className="layer-3d absolute bottom-0 left-0 h-[55%] w-[58%] overflow-hidden rounded-xl border-4 border-bg shadow-raise"
-                style={{ ["--z" as string]: "70px" }}
-              >
-                <Image
-                  src={photos.quartierBenin.src}
-                  alt={photos.quartierBenin.alt}
-                  fill
-                  sizes="(max-width: 1024px) 60vw, 28vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
 
               {/* Badges flottants */}
               <div style={{ ["--z" as string]: "120px" }} className="layer-3d glass absolute left-[4%] top-[12%] hidden items-center gap-3 rounded-full py-2 pl-2 pr-4 shadow-card sm:flex">
