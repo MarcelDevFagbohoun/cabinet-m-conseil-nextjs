@@ -331,7 +331,7 @@ export default async function HomePage() {
             <div data-reveal="up">
               <p className="eyebrow eyebrow-dark">Nouveau · Maisons à louer</p>
               <h2 className="max-w-3xl text-[32px] text-white sm:text-5xl">
-                Votre prochain chez-vous, <span className="text-gradient-light">vérifié</span> par des juristes.
+                Louer une maison sans mauvaise surprise : <span className="text-gradient-light">nous vérifions tout</span> pour vous.
               </h2>
               <p className="mt-5 max-w-2xl text-on-dark-dim">
                 Maisons, appartements et studios à Cotonou et environs : visite organisée, bail rédigé
