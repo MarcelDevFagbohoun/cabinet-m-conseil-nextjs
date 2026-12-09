@@ -1,3 +1,5 @@
+import { photos } from "./photos";
+
 export const site = {
   name: "Cabinet M Conseils",
   tagline: "Conseils juridiques & immobilier",
@@ -67,7 +69,7 @@ export const services = [
       "Mise en demeure et procédures judiciaires si nécessaire",
       "Suivi rigoureux jusqu'au règlement du dossier",
     ],
-    image: "/images/recouvrement-relances.jpg",
+    image: photos.creances.src,
     wa: "Bonjour Cabinet M Conseils, j'ai besoin d'aide pour le recouvrement d'une créance. Pouvez-vous m'accompagner ?",
   },
   {
@@ -121,7 +123,7 @@ export const services = [
       "Notes d'information claires et accessibles",
       "Alertes sur les évolutions qui vous concernent",
     ],
-    image: "/images/veille-juridique.jpg",
+    image: photos.livresDeDroit.src,
     wa: "Bonjour Cabinet M Conseils, je souhaite recevoir des informations juridiques utiles à ma situation.",
   },
 ];

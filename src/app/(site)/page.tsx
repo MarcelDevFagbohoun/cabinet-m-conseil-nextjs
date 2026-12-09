@@ -11,9 +11,12 @@ import {
   PhoneIcon,
   SearchIcon,
   ShieldIcon,
+  CheckIcon,
+  HomeIcon,
   WhatsAppIcon,
 } from "@/components/Icons";
 import { getRentalStats, listProperties, listRentals } from "@/lib/queries";
+import { photos } from "@/lib/photos";
 import { services, site, waLink } from "@/lib/site";
 
 export const revalidate = 300;
@@ -121,8 +124,8 @@ export default async function HomePage() {
               >
                 <div className="absolute inset-0">
                   <Image
-                    src="/images/conseil-juridique.jpg"
-                    alt="Balance de la justice et marteau de juge : le conseil juridique du cabinet"
+                    src={photos.signature.src}
+                    alt={photos.signature.alt}
                     fill
                     sizes="(max-width: 1024px) 80vw, 40vw"
                     className="object-cover"
@@ -137,8 +140,8 @@ export default async function HomePage() {
                 style={{ ["--z" as string]: "70px" }}
               >
                 <Image
-                  src="/images/immobilier-remise-cles.jpg"
-                  alt="Remise des clés d'un logement à un client du cabinet"
+                  src={photos.quartierBenin.src}
+                  alt={photos.quartierBenin.alt}
                   fill
                   sizes="(max-width: 1024px) 60vw, 28vw"
                   className="object-cover"
@@ -230,6 +233,87 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ======================== GESTION LOCATIVE ======================== */}
+      <section id="gestion-locative" className="scroll-mt-24 py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div data-reveal="up">
+            <p className="eyebrow">Gestion locative</p>
+            <h2 className="text-[32px] text-ink sm:text-5xl">
+              Propriétaires, confiez-nous votre bien : <span className="text-gradient">nous gérons tout.</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-dim">
+              Votre partenaire de référence en gestion locative au Bénin. Vous souhaitez mettre
+              votre maison en location ? Notre expertise juridique encadre chaque étape, dans le
+              strict respect de la loi : vous percevez vos loyers, nous nous occupons du reste.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div className="tilt rounded-xl bg-dark px-7 py-6 text-white shadow-raise">
+                <span className="block font-display text-5xl font-bold text-sky sm:text-6xl">
+                  <span data-count="300">300</span>+
+                </span>
+                <span className="mt-1 block text-sm font-semibold uppercase tracking-wider text-on-dark-dim">
+                  logements gérés
+                </span>
+              </div>
+              <div className="space-y-2 text-sm">
+                <a href={site.phoneHref} className="flex items-center gap-2 font-bold text-ink hover:text-brand">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-brand/10 text-brand">
+                    <PhoneIcon className="h-4 w-4" />
+                  </span>
+                  {site.phoneDisplay}
+                </a>
+                <a
+                  href={waLink("Bonjour Cabinet M Conseils, je suis propriétaire et je souhaite vous confier la gestion de mon bien.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 font-bold text-ink hover:text-brand"
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-whatsapp/15 text-whatsapp">
+                    <WhatsAppIcon className="h-4 w-4" />
+                  </span>
+                  {site.whatsappDisplay}
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={waLink("Bonjour Cabinet M Conseils, je suis propriétaire et je souhaite vous confier la gestion de mon bien.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-brand"
+              >
+                <HomeIcon className="h-4 w-4" />
+                Confier mon bien
+              </a>
+              <Link href="/services#immobilier" className="btn-ghost">
+                En savoir plus <ArrowIcon className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <ul className="grid gap-4 sm:grid-cols-2" data-stagger="3d">
+            {[
+              { icon: SearchIcon, t: "Recherche de locataires", d: "Annonces, visites et sélection de locataires sérieux et solvables." },
+              { icon: DocIcon, t: "Bail rédigé par nos juristes", d: "Des contrats clairs et conformes à la réglementation en vigueur au Bénin." },
+              { icon: CalendarIcon, t: "Loyers encaissés et reversés", d: "Suivi des paiements, relances et reversement régulier au propriétaire." },
+              { icon: KeyIcon, t: "États des lieux", d: "Entrée et sortie documentées pour protéger votre bien et votre caution." },
+              { icon: ShieldIcon, t: "Impayés et litiges", d: "Recouvrement et procédures menés dans le strict respect de la loi." },
+              { icon: CheckIcon, t: "Suivi et entretien", d: "Un interlocuteur unique pour les réparations et les demandes des locataires." },
+            ].map((item) => (
+              <li key={item.t} className="tilt card rounded-xl p-6">
+                <span className="grid h-11 w-11 place-items-center rounded-lg bg-brand/10 text-brand">
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-lg text-ink">{item.t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-dim">{item.d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
