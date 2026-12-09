@@ -92,7 +92,51 @@ export default function Motion() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
+    /* ---------- 3D de l'accueil (souris uniquement) ---------- */
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let tilted: HTMLElement | null = null;
+    const resetTilt = () => {
+      if (!tilted) return;
+      tilted.classList.remove("is-tilting");
+      tilted.style.removeProperty("--rx");
+      tilted.style.removeProperty("--ry");
+      tilted = null;
+    };
+    const onMove = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+
+      // Scène du hero : pivote selon la position de la souris dans la fenêtre.
+      const scene = document.querySelector<HTMLElement>(".scene-3d-inner");
+      if (scene) {
+        const x = e.clientX / window.innerWidth - 0.5;
+        const y = e.clientY / window.innerHeight - 0.5;
+        scene.style.setProperty("--sx", `${(x * 16).toFixed(2)}deg`);
+        scene.style.setProperty("--sy", `${(-y * 10).toFixed(2)}deg`);
+      }
+
+      // Cartes : inclinaison + reflet de lumière.
+      const card = target?.closest<HTMLElement>(".home-3d .tilt") ?? null;
+      if (card !== tilted) resetTilt();
+      if (card) {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.classList.add("is-tilting");
+        card.style.setProperty("--rx", `${((0.5 - py) * 10).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${((px - 0.5) * 12).toFixed(2)}deg`);
+        card.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+        tilted = card;
+      }
+    };
+    if (finePointer && !reduce) {
+      document.addEventListener("pointermove", onMove, { passive: true });
+      document.addEventListener("pointerleave", resetTilt);
+    }
+
     return () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", resetTilt);
       io.disconnect();
       mo.disconnect();
       window.removeEventListener("scroll", onScroll);

@@ -39,7 +39,7 @@ export default async function HomePage() {
   if (s.status === "fulfilled") rentalStats = s.value;
 
   return (
-    <>
+    <div className="home-3d">
       {/* ============================== HERO ============================== */}
       <section className="relative -mt-[84px] overflow-hidden pt-[84px]">
         <div className="aurora" aria-hidden="true">
@@ -84,7 +84,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-3 sm:gap-4" data-stagger>
+            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-3 sm:gap-4" data-stagger="3d">
               {[
                 { n: site.years, s: "", v: "ans d'expérience" },
                 { n: 5, s: "", v: "domaines d'expertise", pad: 2 },
@@ -112,11 +112,12 @@ export default async function HomePage() {
           </div>
 
           {/* Composition visuelle : droit + immobilier */}
-          <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-            <div className="relative h-[440px] sm:h-[540px]">
+          <div className="scene-3d relative mx-auto w-full max-w-[560px] lg:max-w-none">
+            <div className="scene-3d-enter">
+            <div className="scene-3d-inner relative h-[440px] sm:h-[540px]">
               <div
-                data-reveal="up"
-                className="absolute right-0 top-0 h-[78%] w-[80%] overflow-hidden rounded-xl shadow-raise"
+                className="layer-3d absolute right-0 top-0 h-[78%] w-[80%] overflow-hidden rounded-xl shadow-raise"
+                style={{ ["--z" as string]: "0px" }}
               >
                 <div className="absolute inset-0">
                   <Image
@@ -132,9 +133,8 @@ export default async function HomePage() {
               </div>
 
               <div
-                data-reveal="up"
-                style={{ ["--d" as string]: "350ms" }}
-                className="absolute bottom-0 left-0 h-[55%] w-[58%] overflow-hidden rounded-xl border-4 border-bg shadow-raise"
+                className="layer-3d absolute bottom-0 left-0 h-[55%] w-[58%] overflow-hidden rounded-xl border-4 border-bg shadow-raise"
+                style={{ ["--z" as string]: "70px" }}
               >
                 <Image
                   src="/images/immobilier-remise-cles.jpg"
@@ -147,7 +147,7 @@ export default async function HomePage() {
               </div>
 
               {/* Badges flottants */}
-              <div className="float-y glass absolute left-[4%] top-[12%] hidden items-center gap-3 rounded-full py-2 pl-2 pr-4 shadow-card sm:flex">
+              <div style={{ ["--z" as string]: "120px" }} className="layer-3d glass absolute left-[4%] top-[12%] hidden items-center gap-3 rounded-full py-2 pl-2 pr-4 shadow-card sm:flex">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-500 text-white">
                   <ShieldIcon className="h-5 w-5" />
                 </span>
@@ -156,7 +156,7 @@ export default async function HomePage() {
                   <span className="block font-medium text-ink-faint">contrôlé par nos juristes</span>
                 </span>
               </div>
-              <div className="float-y-slow glass absolute bottom-[10%] right-[2%] flex items-center gap-3 rounded-lg p-3 shadow-card">
+              <div style={{ ["--z" as string]: "140px" }} className="layer-3d glass absolute bottom-[10%] right-[2%] flex items-center gap-3 rounded-lg p-3 shadow-card">
                 <span className="relative grid h-10 w-10 place-items-center rounded-full bg-brand-gradient text-white">
                   <KeyIcon className="h-5 w-5" />
                 </span>
@@ -173,6 +173,7 @@ export default async function HomePage() {
                 </span>
               </div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -198,7 +199,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6" data-stagger>
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6" data-stagger="3d">
             {services.map((service, i) => (
               <Link
                 key={service.id}
@@ -259,7 +260,7 @@ export default async function HomePage() {
           </div>
 
           {rentals.length ? (
-            <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-stagger>
+            <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-stagger="3d">
               {rentals.map((property) => (
                 <PropertyCard key={property.id} property={property} />
               ))}
@@ -295,7 +296,7 @@ export default async function HomePage() {
                 Voir tous les biens <ArrowIcon className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-stagger>
+            <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6" data-stagger="3d">
               {featured.map((property) => (
                 <PropertyCard key={property.id} property={property} />
               ))}
@@ -312,7 +313,7 @@ export default async function HomePage() {
             <h2 className="text-[32px] text-ink sm:text-5xl">Quatre étapes, zéro zone d&apos;ombre.</h2>
           </div>
 
-          <ol className="relative mt-16 grid gap-6 md:grid-cols-4" data-stagger>
+          <ol className="relative mt-16 grid gap-6 md:grid-cols-4" data-stagger="3d">
             <span
               aria-hidden="true"
               className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-gradient-to-r from-brand/0 via-brand-light/50 to-brand/0 md:block"
@@ -324,7 +325,7 @@ export default async function HomePage() {
               { icon: ShieldIcon, t: "Suivi", d: "Nous restons à vos côtés jusqu'à la clôture du dossier." },
             ].map((step, i) => (
               <li key={step.t} className="relative text-center">
-                <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-brand shadow-card ring-1 ring-line">
+                <span className="coin-3d relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-brand shadow-card ring-1 ring-line">
                   <step.icon className="h-7 w-7" />
                   <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-brand-gradient text-[11px] font-bold text-white">
                     {i + 1}
@@ -342,7 +343,7 @@ export default async function HomePage() {
       <section className="py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="relative" data-reveal="up">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-raise sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="tilt relative aspect-[4/5] overflow-hidden rounded-xl shadow-raise sm:aspect-[5/4] lg:aspect-[4/5]">
               <Image
                 src="/images/equipe-cabinet.jpg"
                 alt="L'équipe du Cabinet M Conseils"
@@ -370,14 +371,14 @@ export default async function HomePage() {
                 Un cabinet à taille humaine, une exigence de grand cabinet.
               </h2>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2" data-stagger>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2" data-stagger="3d">
               {[
                 { t: "Rigueur & discrétion", d: "Chaque dossier est traité avec confidentialité et méthode, du premier échange jusqu'à sa clôture." },
                 { t: "Disponibilité réelle", d: "Un accès direct par WhatsApp pour poser vos questions et suivre votre dossier." },
                 { t: "Tarifs transparents", d: "Nos honoraires sont expliqués avant toute mission, sans frais cachés." },
                 { t: `${site.years} ans de confiance`, d: "Une expérience éprouvée auprès de particuliers, d'entreprises et d'institutions." },
               ].map((item) => (
-                <div key={item.t} className="spotlight card rounded-lg p-6 transition duration-300 hover:-translate-y-1 hover:shadow-raise">
+                <div key={item.t} className="tilt card rounded-lg p-6">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/10 text-brand">
                     <ShieldIcon className="h-5 w-5" />
                   </span>
@@ -389,6 +390,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
