@@ -102,6 +102,7 @@ export default function Footer() {
               </a>
             </li>
             <li>{site.address}</li>
+            <li>{site.hoursDisplay}</li>
             <li className="flex gap-4 pt-2">
               <a className="font-semibold text-sky hover:text-white" href={site.facebook} target="_blank" rel="noopener noreferrer">
                 Facebook

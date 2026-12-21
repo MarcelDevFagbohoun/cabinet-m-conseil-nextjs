@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 export default function ServiceTabs() {
   const [active, setActive] = useState(services[0].id);
-  const current = services.find((s) => s.id === active) ?? services[0];
 
   // Les liens /services#recouvrement ouvrent directement le bon onglet.
   useEffect(() => {
@@ -50,7 +49,15 @@ export default function ServiceTabs() {
         ))}
       </div>
 
-      <div key={current.id} className="mt-12 grid animate-page-in items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      {/* Tous les services restent dans le HTML (lisibles par Google) ; seul l'actif est affiché. */}
+      {services.map((current) => (
+        <div
+          key={current.id}
+          className={cn(
+            "mt-12 animate-page-in items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]",
+            current.id === active ? "grid" : "hidden"
+          )}
+        >
         <div className="tilt relative aspect-[4/3] overflow-hidden rounded-xl shadow-raise">
           <Image
             src={current.image}
@@ -85,7 +92,6 @@ export default function ServiceTabs() {
             href={waLink(current.wa)}
             target="_blank"
             rel="noopener noreferrer"
-           
             className="btn-whatsapp mt-8"
           >
             <WhatsAppIcon className="h-4 w-4" />
@@ -93,6 +99,7 @@ export default function ServiceTabs() {
           </a>
         </div>
       </div>
+      ))}
     </div>
   );
 }

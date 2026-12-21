@@ -236,6 +236,9 @@ export default async function HomePage() {
               votre maison en location ? Notre expertise juridique encadre chaque étape, dans le
               strict respect de la loi : vous percevez vos loyers, nous nous occupons du reste.
             </p>
+            <p className="mt-4 font-semibold text-ink">
+              Nos honoraires de gestion locative : {site.rentalFee}.
+            </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <div className="tilt rounded-xl bg-dark px-7 py-6 text-white shadow-raise">
