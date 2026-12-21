@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
+import { CalendarIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -72,6 +72,15 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
+            <li className="card flex items-center gap-4 p-5">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-gradient text-white">
+                <CalendarIcon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-[0.18em] text-brand-light">Horaires</span>
+                <span className="mt-0.5 block font-semibold text-ink">{site.hoursDisplay}</span>
+              </span>
+            </li>
             <li className="rounded-lg bg-brand/[0.06] p-5 text-sm text-ink-dim">
               Pour une visite de logement, précisez dans votre message le bien qui vous intéresse et vos
               disponibilités.

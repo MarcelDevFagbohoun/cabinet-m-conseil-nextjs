@@ -124,6 +124,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           addressLocality: "Cotonou",
           addressCountry: "BJ",
         },
+        openingHoursSpecification: site.openingHours.map((h) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: h.opens,
+          closes: h.closes,
+        })),
         knowsLanguage: ["fr"],
         serviceType: [
           "Rédaction de contrats et actes juridiques",
