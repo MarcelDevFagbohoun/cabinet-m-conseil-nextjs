@@ -5,15 +5,17 @@ export const site = {
   tagline: "Conseils juridiques & immobilier",
   description:
     "Rédaction de contrats, recouvrement de créances, conseil juridique et immobilier vérifié à Cotonou et partout au Bénin. Cabinet M Conseils, 15 ans d'expérience.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cabinetmconseil.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.cabinetmconseil.com",
   whatsapp: "2290195380006",
   whatsappDisplay: "+229 01 95 38 00 06",
-  phone: "01 69 58 81 81",
+  // Numéros au format international (données structurées lues par Google).
+  phones: ["+2290169588181", "+2290195380006"],
   phoneDisplay: "+229 01 69 58 81 81",
   phoneHref: "tel:+2290169588181",
   // À confirmer par le cabinet (utilisé dans la politique de confidentialité).
   email: "contact@cabinetmconseil.com",
   city: "Cotonou, République du Bénin",
+  streetAddress: "Fidjrossè, en face du Commissariat Adjaha",
   address: "Fidjrossè, en face du Commissariat Adjaha, Cotonou",
   slogan: "Votre projet, notre priorité !",
   years: 15,
