@@ -18,8 +18,11 @@ export const site = {
   streetAddress: "Fidjrossè, en face du Commissariat Adjaha",
   address: "Fidjrossè, en face du Commissariat Adjaha, Cotonou",
   // Horaires d'ouverture : à modifier uniquement ici (affichage + données Google).
-  hoursDisplay: "Lundi au vendredi, 8h00 – 18h30",
-  openingHours: [{ opens: "08:00", closes: "18:30" }],
+  hoursDisplay: "Lundi au vendredi, 8h00 – 13h00 et 14h00 – 18h30",
+  openingHours: [
+    { opens: "08:00", closes: "13:00" },
+    { opens: "14:00", closes: "18:30" },
+  ],
   slogan: "Votre projet, notre priorité !",
   years: 15,
   linkedin: "https://www.linkedin.com/",
