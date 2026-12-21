@@ -23,10 +23,12 @@ export const site = {
     { opens: "08:00", closes: "13:00" },
     { opens: "14:00", closes: "18:30" },
   ],
+  // Commission de gestion locative : à modifier uniquement ici.
+  rentalFee: "jusqu'à 5 % de commission",
   slogan: "Votre projet, notre priorité !",
   years: 15,
-  linkedin: "https://www.linkedin.com/",
-  facebook: "https://www.facebook.com/",
+  linkedin: "https://www.linkedin.com/company/cabinet-m-conseils/",
+  facebook: "https://www.facebook.com/profile.php?id=100063520689732",
 };
 
 export function waLink(message: string) {
@@ -111,7 +113,7 @@ export const services = [
     points: [
       "Vérification juridique complète du bien",
       "Rédaction et sécurisation des actes de vente",
-      "Gestion locative et suivi transparent",
+      `Gestion locative et suivi transparent (${site.rentalFee})`,
     ],
     image: "/images/immobilier-remise-cles.jpg",
     wa: "Bonjour Cabinet M Conseils, j'ai un projet de vente/achat ou de gestion d'un bien immobilier. Pouvez-vous m'accompagner ?",

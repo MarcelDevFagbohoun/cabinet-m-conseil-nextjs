@@ -84,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         image: `${site.url}/opengraph-image`,
         description: site.description,
         telephone: site.phones,
+        sameAs: [site.facebook, site.linkedin],
         areaServed: { "@type": "Country", name: "Bénin" },
         address: {
           "@type": "PostalAddress",

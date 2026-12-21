@@ -459,7 +459,7 @@ export default async function RentalsPage({ searchParams }: { searchParams: Sear
               },
               {
                 q: "Je suis propriétaire : pouvez-vous louer mon bien ?",
-                a: "Oui. Nous proposons la mise en location et la gestion locative : recherche du locataire, bail, état des lieux et suivi. Écrivez-nous pour en parler.",
+                a: `Oui. Nous proposons la mise en location et la gestion locative (${site.rentalFee}) : recherche du locataire, bail, état des lieux et suivi. Écrivez-nous pour en parler.`,
               },
             ].map((item) => (
               <details key={item.q} className="group card overflow-hidden rounded-xl [&_summary::-webkit-details-marker]:hidden">
